@@ -1,0 +1,359 @@
+<meta charset="utf-8">
+<title>Bosschild Concept</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bosschild","alternateName":["bosschildd","bosschild_"],"jobTitle":"Streamer and content creator","description":"GOD 1st. Streams, vlogs, Song Wars and #BossTalk interviews."}</script>
+<meta name="description" content="Bosschild: streamer and creator. Live on Twitch, vlogs and #BossTalk on YouTube, Song Wars, hoops and football content.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07060B;--panel:#110E1A;--panel2:#181327;--line:#ffffff14;--ink:#F5F3FA;--muted:#A49FB5;--purple:#9146FF;--purple-2:#B386FF;--gold:#F7C948;--red:#FF3B5C;
+ --display:"Anton",Impact,sans-serif;--body:"Inter",system-ui,sans-serif;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}img,video{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{margin:0;font-weight:400}
+h2{font:400 clamp(44px,7vw,92px)/.92 var(--display);letter-spacing:.01em;text-transform:uppercase}
+h2 span{color:var(--purple-2)}
+.k{font:800 12px/1.2 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.head h2{margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:800 15px var(--body);padding:14px 22px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s;letter-spacing:.01em}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--purple);color:#fff;box-shadow:0 10px 30px #9146FF55}.btn-p:hover{box-shadow:0 14px 40px #9146FF88}
+.btn-g{background:#ffffff12;color:#fff;box-shadow:inset 0 0 0 1px #ffffff30}
+.btn-yt{background:#FF0033;color:#fff}
+.btn svg{width:18px;height:18px}
+
+.sample-note{position:sticky;top:0;z-index:60;background:#FFD27A;color:#2A1D00;font:700 13px/1.4 var(--body);text-align:center;padding:7px 16px}
+header{position:sticky;top:33px;z-index:50;transition:background .3s}
+header.solid{background:#07060BE6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--purple)}
+.logo b{font:400 26px/1 var(--display);letter-spacing:.04em}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font:700 14px var(--body);text-transform:uppercase;letter-spacing:.06em}
+.nav ul a{text-decoration:none;color:#ffffffb0}.nav ul a:hover{color:#fff}
+.live-pill{display:inline-flex;align-items:center;gap:8px;font:800 12.5px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:99px;background:#ffffff10;border:1px solid #ffffff22;text-decoration:none}
+.live-pill i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 #FF3B5C;animation:ping 1.6s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #FF3B5C99}100%{box-shadow:0 0 0 12px #FF3B5C00}}
+@media (max-width:900px){.nav ul{display:none}}@media (max-width:520px){.live-pill .lp{display:none}}
+
+/* hero */
+.hero{position:relative;margin-top:-70px;min-height:min(100vh,900px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:150px 0 70px}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:saturate(1.1) blur(3px) brightness(.7);transform:scale(1.04)}
+.hero .shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#07060B 4%,#07060BCC 38%,#07060B66 70%,#07060BAA 100%),radial-gradient(900px 500px at 15% 90%,#9146FF55,transparent 70%)}
+.hero .scan{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:end;width:100%}
+.av{position:relative;width:180px;height:180px;flex:none}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg)}
+.av::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--purple),var(--gold),var(--red),var(--purple));z-index:-1;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.av .tag{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:var(--red);color:#fff;font:800 12px var(--body);letter-spacing:.1em;padding:4px 10px;border-radius:6px;text-transform:uppercase}
+.hero h1{font:400 clamp(72px,15vw,220px)/.82 var(--display);letter-spacing:.01em;text-transform:uppercase}
+.hero h1 .ch{display:inline-block}
+.hero .bio{font:600 clamp(18px,2vw,22px)/1.4 var(--body);margin:14px 0 24px;color:#E7E2F5}
+.hero .bio em{font-style:normal;color:var(--gold)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.av{width:120px;height:120px}.hero{padding-top:140px}}
+
+/* stats strip */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 18px;border-left:1px solid var(--line);display:flex;gap:14px;align-items:center}
+.stat:first-child{border-left:0}
+.stat .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.stat .ic svg{width:22px;height:22px}
+.stat b{display:block;font:400 34px/1 var(--display);letter-spacing:.02em}
+.stat span{display:block;font:600 13px var(--body);color:var(--muted);margin-top:3px}
+.stat{min-width:0}.stat>div:last-child{min-width:0}
+@media (max-width:520px){.stat{padding:18px 8px;gap:10px}.stat .ic{width:34px;height:34px}.stat b{font-size:28px}.stat span{font-size:12px}}
+@media (max-width:860px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* marquee */
+.marq{overflow:hidden;background:var(--purple);white-space:nowrap}
+.marq .tr{display:inline-flex;gap:40px;padding:13px 0;font:400 24px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;animation:mq 26s linear infinite}
+.marq .tr span::after{content:"✦";margin-left:40px;color:#ffffff88}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* live */
+.live-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:stretch}
+.live-grid>*{min-width:0}
+.player{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1px #9146FF66,0 30px 80px #9146FF33}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:linear-gradient(#07060Bcc,#07060Bee),url(https://i.ytimg.com/vi/hru_B2-HhKU/maxresdefault.jpg) center/cover;padding:20px}
+.player .fallback b{display:block;font:400 34px var(--display);letter-spacing:.03em;text-transform:uppercase}
+.player .fallback span{color:var(--muted)}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.side h3{font:400 30px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.goal{background:var(--panel2);border-radius:12px;padding:14px}
+.goal .bar{height:10px;border-radius:99px;background:#ffffff14;overflow:hidden;margin-top:8px}
+.goal .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--purple-2));border-radius:99px;transition:width 1.6s var(--ease)}
+.goal small{color:var(--muted);font-size:13px}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sched li{display:flex;justify-content:space-between;gap:10px;background:var(--panel2);border-radius:10px;padding:10px 12px;font-weight:600;font-size:14.5px}
+.sched li span{color:var(--muted);font-weight:500}
+.note{font-size:12.5px;color:var(--muted)}
+@media (max-width:900px){.live-grid{grid-template-columns:1fr}}
+
+/* videos */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:700 14px var(--body);color:#fff;background:#ffffff0f;border:1px solid #ffffff22;padding:9px 16px;border-radius:99px;cursor:pointer;transition:background .2s,border-color .2s}
+.filters button.on{background:var(--purple);border-color:var(--purple)}
+.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.vid{text-decoration:none;display:block;transition:transform .3s var(--ease),opacity .3s}
+.vid.hide{display:none}
+.vid .th{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--panel2)}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.vid:hover img{transform:scale(1.07)}
+.vid:hover{transform:translateY(-4px)}
+.vid .play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#000a;display:grid;place-items:center;font-size:18px;opacity:0;transform:scale(.8);transition:all .25s}
+.vid:hover .play{opacity:1;transform:none}
+.vid .cat{position:absolute;left:8px;top:8px;font:800 11px var(--body);letter-spacing:.08em;text-transform:uppercase;background:#07060Bcc;padding:4px 8px;border-radius:6px}
+.vid b{display:block;font:700 15px/1.35 var(--body);margin-top:10px}
+@media (max-width:1000px){.vids{grid-template-columns:repeat(3,1fr)}}@media (max-width:760px){.vids{grid-template-columns:1fr 1fr;gap:12px}.vid b{font-size:13.5px}}
+
+/* song wars */
+.sw{background:radial-gradient(800px 400px at 80% 20%,#9146FF33,transparent 70%),var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sw-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.sw-grid>*{min-width:0}
+.sw p{color:#D8D2E8;font-size:18px;margin:16px 0 22px;max-width:32em}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-bottom:22px}
+.vs div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.vs b{display:block;font:400 26px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.vs small{color:var(--muted)}
+.vs .x{font:400 40px var(--display);color:var(--gold);background:none;border:0;padding:0}
+.vs .meter{height:8px;border-radius:99px;background:#ffffff14;margin-top:10px;overflow:hidden}
+.vs .meter i{display:block;height:100%;width:50%;background:var(--purple-2);transition:width .5s var(--ease)}
+.vs .vote{margin-top:10px;font:700 13px var(--body);background:#ffffff14;color:#fff;border:0;border-radius:8px;padding:7px 12px;cursor:pointer}
+form.sub{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.sub h3{grid-column:1/-1;font:400 30px/1 var(--display);text-transform:uppercase}
+form.sub .s{grid-column:1/-1;color:var(--muted);font-size:14px;margin:-4px 0 4px}
+form.sub label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13.5px}
+form.sub .full{grid-column:1/-1}
+form.sub input,form.sub select{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid #ffffff22;background:#07060B;color:#fff;width:100%}
+@media (max-width:900px){.sw-grid{grid-template-columns:1fr}}@media (max-width:520px){form.sub{grid-template-columns:1fr}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}.about-grid>*{min-width:0}
+.about p{color:#D8D2E8;font-size:18px;margin:16px 0}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.pillars div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pillars b{display:block;font:400 22px var(--display);text-transform:uppercase;letter-spacing:.02em}
+.pillars span{color:var(--muted);font-size:14px}
+.stack{position:relative;height:460px}
+.stack img{position:absolute;border-radius:16px;object-fit:cover;box-shadow:0 30px 60px #000a;border:3px solid #ffffff14}
+.stack .s1{left:0;top:0;width:72%;aspect-ratio:16/9;transform:rotate(-3deg)}
+.stack .s2{right:0;top:32%;width:66%;aspect-ratio:16/9;transform:rotate(2.5deg)}
+.stack .s3{left:10%;bottom:0;width:60%;aspect-ratio:16/9;transform:rotate(-1deg)}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}.stack{height:340px}}
+
+/* business */
+.biz{text-align:center}
+.biz h2{margin:12px 0 14px}
+.biz p{color:var(--muted);font-size:18px;max-width:34em;margin:0 auto 26px}
+.biz form{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+.biz label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13.5px}
+.biz .full{grid-column:1/-1}
+.biz input,.biz select,.biz textarea{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid #ffffff22;background:var(--panel);color:#fff;width:100%}
+.biz textarea{min-height:100px;resize:vertical}
+@media (max-width:520px){.biz form{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:50px 0 40px;overflow:hidden;color:var(--muted);font-size:14px}
+.giant{font:400 clamp(90px,22vw,330px)/.8 var(--display);color:#ffffff08;white-space:nowrap;text-transform:uppercase;margin-bottom:24px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between}
+footer .socials{display:flex;gap:10px}
+footer .socials a{width:40px;height:40px;border-radius:10px;background:#ffffff10;display:grid;place-items:center}
+footer .socials svg{width:18px;height:18px}
+
+.mbar{display:none}
+@media (max-width:700px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;gap:8px}.mbar a{flex:1;box-shadow:0 10px 24px #000a}body{padding-bottom:84px}}
+.anim .rise{opacity:0;transform:translateY(30px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.anim .rise{opacity:1;transform:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M4 2 2.5 6v14h5v3h3l3-3h4l5-5V2zm16 12-3 3h-5l-3 3v-3H5V4h15zM15 7h2v6h-2zm-5 0h2v6h-2z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-threads" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M17 8.5C16 5.5 13.8 4 11.8 4 7.5 4 5 7.5 5 12s2.5 8 6.8 8c3.4 0 6.2-2 6.2-5s-2.6-4.3-5.5-4.3c-2.2 0-3.5 1.1-3.5 2.5s1.2 2.3 2.8 2.3c2.6 0 3.7-2.2 3.7-5.2"/></symbol>
+</svg>
+
+<div class="sample-note">Website concept prepared for Bosschild. Not his official site. Buttons are for preview only.</div>
+
+<header id="hdr"><div class="wrap nav">
+  <a class="logo" href="#top"><img src="https://yt3.googleusercontent.com/Zy828Q_zG480acp8oYW-DsfSS1zoDR8cfjme10urVZKHWWKrJLk_PChTTfi7PA9suFDZUFHQkQ=s240-c-k-c0x00ffffff-no-rj" alt="Bosschild"><b>BOSSCHILD</b></a>
+  <ul><li><a href="#live">Live</a></li><li><a href="#videos">Videos</a></li><li><a href="#songwars">Song Wars</a></li><li><a href="#about">About</a></li><li><a href="#business">Business</a></li></ul>
+  <a class="live-pill" href="#live"><i></i>Twitch<span class="lp"> · bosschildd</span></a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:70px">
+  <img class="poster" src="media/poster.jpg" alt="">
+  <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true"></video>
+  <div class="shade"></div><div class="scan"></div>
+  <div class="wrap hero-grid">
+    <div class="av h-in"><img src="https://yt3.googleusercontent.com/Zy828Q_zG480acp8oYW-DsfSS1zoDR8cfjme10urVZKHWWKrJLk_PChTTfi7PA9suFDZUFHQkQ=s900-c-k-c0x00ffffff-no-rj" alt="Bosschild"><span class="tag">Streamer</span></div>
+    <div>
+      <div class="k h-in">Entrepreneur · Streamer · Creator</div>
+      <h1 aria-label="Bosschild">BOSSCHILD</h1>
+      <p class="bio h-in"><em>GOD 1st 💯</em> &nbsp;Catch flights, not feelings ✈️<br>Live on Twitch. Vlogs, Song Wars and #BossTalk on YouTube.</p>
+      <div class="ctas h-in"><a class="btn btn-p" href="#live"><svg><use href="#i-twitch"/></svg>Watch on Twitch</a><a class="btn btn-yt" href="#videos"><svg><use href="#i-yt"/></svg>Subscribe</a><a class="btn btn-g" href="#business">Business</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats"><div class="wrap">
+  <div class="stat"><div class="ic" style="background:#E1306C22;color:#F77AA6"><svg><use href="#i-ig"/></svg></div><div><b data-count="3815">3,815</b><span>Instagram followers</span></div></div>
+  <div class="stat"><div class="ic" style="background:#FF003322;color:#FF5470"><svg><use href="#i-yt"/></svg></div><div><b data-count="508">508</b><span>YouTube subscribers</span></div></div>
+  <div class="stat"><div class="ic" style="background:#FF003322;color:#FF5470"><svg><use href="#i-yt"/></svg></div><div><b data-count="96">96</b><span>Videos uploaded</span></div></div>
+  <div class="stat"><div class="ic" style="background:#9146FF22;color:var(--purple-2)"><svg><use href="#i-twitch"/></svg></div><div><b>LIVE</b><span>twitch.tv/bosschildd</span></div></div>
+</div></div>
+
+<div class="marq" aria-hidden="true"><div class="tr"><span>Song Wars</span><span>#BossTalk</span><span>Vlogs</span><span>Hoops</span><span>Football</span><span>GOD 1st</span><span>Song Wars</span><span>#BossTalk</span><span>Vlogs</span><span>Hoops</span><span>Football</span><span>GOD 1st</span></div></div>
+
+<section id="live"><div class="wrap">
+  <div class="head"><div><div class="k rise">Twitch</div><h2 class="rise">Pull up <span>live.</span></h2></div></div>
+  <div class="live-grid">
+    <div class="player rise">
+      <div class="fallback"><div><b>Stream player</b><span>The live Twitch player shows here.<br>Offline? Catch the replays below.</span></div></div>
+      <iframe id="twitch" title="Bosschild live on Twitch" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="side rise">
+      <h3>Join the stream</h3>
+      <div class="goal"><b>Sub goal</b><div class="bar"><i data-w="38%"></i></div><small>Example goal bar, it updates from Twitch once the site is live</small></div>
+      <ul class="sched"><li>Song Wars <span>artists face off</span></li><li>Just Chatting <span>link up with chat</span></li><li>Watch parties <span>games + reactions</span></li></ul>
+      <p class="note">Stream schedule goes here once Bosschild sends it.</p>
+      <a class="btn btn-p" href="#live"><svg><use href="#i-twitch"/></svg>Follow on Twitch</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="videos" style="padding-top:20px"><div class="wrap">
+  <div class="head"><div><div class="k rise">YouTube · @Bosschild</div><h2 class="rise">Latest <span>drops.</span></h2></div>
+    <div class="filters rise" role="group" aria-label="Filter videos"><button class="on" data-f="all">All</button><button data-f="vlogs">Vlogs</button><button data-f="songwars">Song Wars</button><button data-f="bosstalk">#BossTalk</button><button data-f="football">Football</button><button data-f="hoops">Hoops</button></div></div>
+  <div class="vids">
+      <a class="vid rise" href="#videos" data-cat="songwars"><span class="th"><img src="https://i.ytimg.com/vi/hru_B2-HhKU/hqdefault.jpg" alt="Thumbnail: Song Wars ft. OLG Tutu" loading="lazy"><span class="play">▶</span><span class="cat">Song Wars</span></span><b>Song Wars ft. OLG Tutu</b></a>
+      <a class="vid rise" href="#videos" data-cat="bosstalk"><span class="th"><img src="https://i.ytimg.com/vi/RlOEiXRmCPI/hqdefault.jpg" alt="Thumbnail: BigMoneyFee Interview #bosstalk" loading="lazy"><span class="play">▶</span><span class="cat">#BossTalk</span></span><b>BigMoneyFee Interview #bosstalk</b></a>
+      <a class="vid rise" href="#videos" data-cat="bosstalk"><span class="th"><img src="https://i.ytimg.com/vi/E1s9Fspvv7g/hqdefault.jpg" alt="Thumbnail: NBA YoungBoy Interview w/ Funny Marco (Reaction)" loading="lazy"><span class="play">▶</span><span class="cat">#BossTalk</span></span><b>NBA YoungBoy Interview w/ Funny Marco (Reaction)</b></a>
+      <a class="vid rise" href="#videos" data-cat="football"><span class="th"><img src="https://i.ytimg.com/vi/zV5vmQs48h4/hqdefault.jpg" alt="Thumbnail: They Let Me Inside a $100M Football Facility" loading="lazy"><span class="play">▶</span><span class="cat">Football</span></span><b>They Let Me Inside a $100M Football Facility</b></a>
+      <a class="vid rise" href="#videos" data-cat="football"><span class="th"><img src="https://i.ytimg.com/vi/SbjRTax39rE/hqdefault.jpg" alt="Thumbnail: BTS D1 Football Workout Live" loading="lazy"><span class="play">▶</span><span class="cat">Football</span></span><b>BTS D1 Football Workout Live</b></a>
+      <a class="vid rise" href="#videos" data-cat="vlogs"><span class="th"><img src="https://i.ytimg.com/vi/7wuW5edKk90/hqdefault.jpg" alt="Thumbnail: I Went To Miami On July 4th!" loading="lazy"><span class="play">▶</span><span class="cat">Vlog</span></span><b>I Went To Miami On July 4th!</b></a>
+      <a class="vid rise" href="#videos" data-cat="hoops"><span class="th"><img src="https://i.ytimg.com/vi/8AyggwZ7h78/hqdefault.jpg" alt="Thumbnail: 1v1 Basketball Game, 5K On The Line" loading="lazy"><span class="play">▶</span><span class="cat">Hoops</span></span><b>1v1 Basketball Game, 5K On The Line</b></a>
+      <a class="vid rise" href="#videos" data-cat="hoops"><span class="th"><img src="https://i.ytimg.com/vi/kKTaDJHqSzI/hqdefault.jpg" alt="Thumbnail: Greatest 7s Game Of All Time ft. Boog and C7" loading="lazy"><span class="play">▶</span><span class="cat">Hoops</span></span><b>Greatest 7s Game Of All Time ft. Boog and C7</b></a>
+      <a class="vid rise" href="#videos" data-cat="vlogs"><span class="th"><img src="https://i.ytimg.com/vi/eoSX_gjjKzA/hqdefault.jpg" alt="Thumbnail: Day In The Life Vlog (3v3 Tournament + Soccer Game)" loading="lazy"><span class="play">▶</span><span class="cat">Vlog</span></span><b>Day In The Life Vlog (3v3 Tournament + Soccer Game)</b></a>
+      <a class="vid rise" href="#videos" data-cat="vlogs"><span class="th"><img src="https://i.ytimg.com/vi/VPSfR5fh2Sc/hqdefault.jpg" alt="Thumbnail: 2 AM In Downtown Tucson, Arizona" loading="lazy"><span class="play">▶</span><span class="cat">Vlog</span></span><b>2 AM In Downtown Tucson, Arizona</b></a>
+      <a class="vid rise" href="#videos" data-cat="vlogs"><span class="th"><img src="https://i.ytimg.com/vi/tgn-Twk424c/hqdefault.jpg" alt="Thumbnail: ExotiKwiddaK Live Performance, Tucson Summer Fest 2025" loading="lazy"><span class="play">▶</span><span class="cat">Vlog</span></span><b>ExotiKwiddaK Live Performance, Tucson Summer Fest 2025</b></a>
+      <a class="vid rise" href="#videos" data-cat="vlogs"><span class="th"><img src="https://i.ytimg.com/vi/uKtdwaYRH4U/hqdefault.jpg" alt="Thumbnail: I Cooked Homemade Chipotle &quot;Hoodpotle&quot;" loading="lazy"><span class="play">▶</span><span class="cat">Vlog</span></span><b>I Cooked Homemade Chipotle &quot;Hoodpotle&quot;</b></a>
+      <a class="vid rise" href="#videos" data-cat="football"><span class="th"><img src="https://i.ytimg.com/vi/jAnsOmmNLxQ/hqdefault.jpg" alt="Thumbnail: Arizona Football Homecoming Vlog" loading="lazy"><span class="play">▶</span><span class="cat">Football</span></span><b>Arizona Football Homecoming Vlog</b></a>
+      <a class="vid rise" href="#videos" data-cat="hoops"><span class="th"><img src="https://i.ytimg.com/vi/_n3q1C598LQ/hqdefault.jpg" alt="Thumbnail: Hooping // Bday In 3 Days" loading="lazy"><span class="play">▶</span><span class="cat">Hoops</span></span><b>Hooping // Bday In 3 Days</b></a>
+      <a class="vid rise" href="#videos" data-cat="vlogs"><span class="th"><img src="https://i.ytimg.com/vi/SkTFqmuxs9o/hqdefault.jpg" alt="Thumbnail: Orlando Trip With The Bros" loading="lazy"><span class="play">▶</span><span class="cat">Vlog</span></span><b>Orlando Trip With The Bros</b></a>
+      <a class="vid rise" href="#videos" data-cat="vlogs"><span class="th"><img src="https://i.ytimg.com/vi/3axng1m1-RU/hqdefault.jpg" alt="Thumbnail: I Went Back To The Trenches" loading="lazy"><span class="play">▶</span><span class="cat">Vlog</span></span><b>I Went Back To The Trenches</b></a>
+  </div>
+</div></section>
+
+<section id="songwars" class="sw"><div class="wrap sw-grid">
+  <div>
+    <div class="k rise">On stream</div>
+    <h2 class="rise">Song <span>Wars.</span></h2>
+    <p class="rise">Artists go head to head on stream and chat decides who wins. Recent Song Wars streams featured 9Lilsheik x FcgHeem, Dreamlife Rizzy and OLG Tutu.</p>
+    <div class="vs rise">
+      <div><b>Song A</b><small>Artist one</small><div class="meter"><i id="mA"></i></div><button class="vote" data-v="A" type="button">Vote</button></div>
+      <div class="x">VS</div>
+      <div><b>Song B</b><small>Artist two</small><div class="meter"><i id="mB"></i></div><button class="vote" data-v="B" type="button">Vote</button></div>
+    </div>
+    <p class="note rise">Try the vote buttons. This is a preview, votes aren't saved.</p>
+  </div>
+  <form class="sub rise" onsubmit="return false">
+    <h3>Get your song on stream</h3>
+    <p class="s">Preview only. This form isn't connected yet.</p>
+    <label>Artist name<input type="text" autocomplete="off"></label>
+    <label>Instagram<input type="text" autocomplete="off" placeholder="@yourname"></label>
+    <label class="full">Song link<input type="text" autocomplete="off" placeholder="SoundCloud, YouTube, Spotify..."></label>
+    <label class="full">Event<select><option>Song Wars</option><option>Song review</option></select></label>
+    <div class="full"><button class="btn btn-p" type="button" style="width:100%">Submit my song</button></div>
+  </form>
+</div></section>
+
+<section id="about"><div class="wrap about-grid">
+  <div class="stack">
+    <img class="s1" src="https://i.ytimg.com/vi/zV5vmQs48h4/maxresdefault.jpg" alt="Bosschild touring a football facility" loading="lazy">
+    <img class="s2" src="https://i.ytimg.com/vi/7wuW5edKk90/maxresdefault.jpg" alt="Bosschild in Miami on July 4th" loading="lazy">
+    <img class="s3" src="https://i.ytimg.com/vi/kKTaDJHqSzI/maxresdefault.jpg" alt="Bosschild hooping" loading="lazy">
+  </div>
+  <div>
+    <div class="k rise">About</div>
+    <h2 class="rise">GOD 1st. <span>Then the grind.</span></h2>
+    <p class="rise">Entrepreneur, streamer and creator. Bosschild brings his day-to-day to the camera: college football trips, 1v1s with money on the line, cooking with the bros, and conversations with artists on #BossTalk.</p>
+    <div class="pillars rise">
+      <div><b>Stream</b><span>Live on Twitch: Song Wars and chat</span></div>
+      <div><b>Vlogs</b><span>Miami, Orlando, Tucson and more</span></div>
+      <div><b>#BossTalk</b><span>Interviews with artists</span></div>
+      <div><b>Sports</b><span>Hoops runs and football content</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="business" class="biz" style="background:var(--panel);border-top:1px solid var(--line)"><div class="wrap">
+  <div class="k rise">Brands · Artists · Collabs</div>
+  <h2 class="rise">Work with <span>Bosschild.</span></h2>
+  <p class="rise">Sponsorships, artist features, interviews and collabs. Send the details and the team gets back to you.</p>
+  <form class="rise" onsubmit="return false">
+    <label>Name<input type="text" autocomplete="off"></label>
+    <label>Email<input type="email" autocomplete="off"></label>
+    <label class="full">What's it for?<select><option>Brand sponsorship</option><option>Artist feature / Song Wars</option><option>#BossTalk interview</option><option>Collab</option><option>Something else</option></select></label>
+    <label class="full">Details<textarea placeholder="Tell us about it"></textarea></label>
+    <div class="full"><button class="btn btn-p" type="button" style="width:100%">Send</button></div>
+    <p class="note full" style="text-align:center">Preview only. This form isn't connected yet.</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="giant" aria-hidden="true">BOSSCHILD · BOSSCHILD</div>
+  <div class="row"><span><b style="color:#fff">Bosschild</b> · GOD 1st 💯</span>
+  <div class="socials"><a href="#live" aria-label="Twitch"><svg><use href="#i-twitch"/></svg></a><a href="#videos" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a><a href="#top" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a href="#top" aria-label="Threads"><svg><use href="#i-threads"/></svg></a></div>
+  <span>© 2026</span></div>
+</div></footer>
+
+<div class="mbar"><a class="btn btn-p" href="#live"><svg><use href="#i-twitch"/></svg>Watch live</a><a class="btn btn-yt" href="#videos"><svg><use href="#i-yt"/></svg>Videos</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var note=document.querySelector('.sample-note'),hdr=document.getElementById('hdr');
+  function fit(){hdr.style.top=note.offsetHeight+'px'}fit();addEventListener('resize',fit);
+  function solid(){hdr.classList.toggle('solid',scrollY>40)}solid();addEventListener('scroll',solid,{passive:true});
+  var v=document.getElementById('heroVid');
+  if(reduce){v.remove()}else{v.src=innerWidth<760?'media/hero-sm.mp4':'media/hero.mp4';var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){})}
+  // live Twitch player (only works on the published site's address)
+  var f=document.getElementById('twitch');
+  f.src='https://player.twitch.tv/?channel=bosschildd&parent='+location.hostname+'&muted=true&autoplay=false';
+  // video filters
+  var btns=document.querySelectorAll('.filters button');
+  btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.toggle('on',x===b)});
+    var c=b.dataset.f;document.querySelectorAll('.vid').forEach(function(el){el.classList.toggle('hide',c!=='all'&&el.dataset.cat!==c)})})});
+  // song wars vote preview
+  var a=50,bb=50;function show(){document.getElementById('mA').style.width=a+'%';document.getElementById('mB').style.width=bb+'%'}show();
+  document.querySelectorAll('.vote').forEach(function(x){x.addEventListener('click',function(){if(x.dataset.v==='A'){a=Math.min(95,a+5)}else{a=Math.max(5,a-5)}bb=100-a;show()})});
+  // sub goal bar
+  var g=document.querySelector('.goal .bar i');
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){g.style.width=g.dataset.w;o.disconnect()}}).observe(g);
+  if(reduce||!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);document.documentElement.classList.add('anim');
+  // headline: letters punch in
+  var h=document.querySelector('.hero h1');h.innerHTML=h.textContent.split('').map(function(c){return '<span class="ch" aria-hidden="true">'+c+'</span>'}).join('');
+  gsap.timeline({defaults:{ease:'power4.out'}})
+    .from('.hero h1 .ch',{yPercent:120,rotate:8,opacity:0,duration:.8,stagger:.05})
+    .from('.hero .h-in',{y:24,opacity:0,duration:.6,stagger:.12},'-=.5');
+  gsap.utils.toArray('.head,.live-grid,.vids,.sw-grid,.about-grid>div:last-child,.biz .wrap').forEach(function(g){
+    var it=g.querySelectorAll('.rise');if(!it.length)return;
+    gsap.to(it,{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:g,start:'top 85%',once:true}})});
+  gsap.from('.stack img',{y:60,opacity:0,rotate:0,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.stack',start:'top 80%',once:true}});
+  document.querySelectorAll('[data-count]').forEach(function(el){var o={v:0},end=+el.dataset.count;
+    gsap.to(o,{v:end,duration:1.6,ease:'power2.out',delay:.6,onUpdate:function(){el.textContent=Math.round(o.v).toLocaleString()}})});
+  gsap.to('.giant',{xPercent:-30,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+})();
+</script>
