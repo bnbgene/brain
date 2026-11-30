@@ -1920,7 +1920,7 @@
     if (!past.length) return null;
     return el('details', { class: 'fold' }, [el('summary', { class: 'label', text: 'Past accounts (' + past.length + ')' })].concat(past.map(function (a) {
       var st = acctStats(a), w = a.withdrawal;
-      var bits = [a.promoted ? 'Promoted to ' + (a.promotedTo || 'PRO+') + ' ' + a.promoted.slice(5).replace('-', '/') : a.passed ? 'Passed ' + a.passed.slice(5).replace('-', '/') : 'Closed',
+      var bits = [a.blown ? 'Blown ' + a.blown.slice(5).replace('-', '/') : a.promoted ? 'Promoted to ' + (a.promotedTo || 'PRO+') + ' ' + a.promoted.slice(5).replace('-', '/') : a.passed ? 'Passed ' + a.passed.slice(5).replace('-', '/') : 'Closed',
         'final ' + money(Math.round(st.bal)), 'profit ' + money(Math.round(st.profit), true), st.days + ' days'];
       if (w) bits.push('withdrew ' + cents(w.gross) + ' (' + cents(w.net) + ' net)');
       if (a.frozen) bits.push('🔒 ' + money(a.frozen) + ' frozen');
