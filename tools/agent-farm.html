@@ -490,7 +490,6 @@
         </div>
       <div class="panel">
         <h2>Log a trade</h2>
-        <div class="daily" id="dailyBar"></div>
         <form class="log quick" id="tradeForm">
           <label>P&amp;L ($)<input type="number" id="tPnl" step="0.01" placeholder="640 or -220" required inputmode="decimal"></label>
           <label>Side<select id="tSide"><option>Long</option><option>Short</option></select></label>
@@ -1006,7 +1005,6 @@
     if (wk) {
       list.push({ id: 'check', t: 'Run the checklist before your first trade', done: tt.some(function (t) { return t.check; }) || S.skips.some(function (k) { return k.date === d; }), st: 'checklist', xp: 5 });
       list.push({ id: 'log', t: 'Log today’s trade with notes + a screenshot', done: tt.some(function (t) { return t.note && t.shot; }), st: 'journal', xp: 10 });
-      if (S.daily && S.daily.goal) list.push({ id: 'walk', t: 'Hit your daily goal and walk away', done: walkedAway(d), st: 'journal', xp: 15 });
       list.push({ id: 'rules', t: 'Follow your rules all day', done: tt.length > 0 && tt.every(function (t) { return t.rules !== 'no'; }), st: 'checklist', xp: 10 });
     }
     list.push({ id: 'post', t: 'Post today’s video', done: !!(pd.ig || pd.tt), st: 'studio', xp: 20 });
@@ -2172,9 +2170,9 @@
     var pick = el('input', { type: 'file', accept: 'image/*', hidden: true });
     var save = el('button', { class: 'btn', type: 'button', text: 'Save + update recap' });
     var saveOnly = el('button', { class: 'btn ghost small', type: 'button', text: 'Save only' });
-    var story = el('button', { class: 'btn ghost small', type: 'button', text: '\ud83d\udcf1 Story card' }), scr = el('button', { class: 'btn ghost small', type: 'button', text: '\ud83c\udfac Video script' });
-    story.addEventListener('click', function () { openStory(Object.assign({}, t, { note: note.value.trim() || t.note })); }); scr.addEventListener('click', function () { openScript(Object.assign({}, t, { note: note.value.trim() || t.note })); });
-    var box = el('div', { class: 'edit-trade' }, [el('span', { class: 'label', text: 'Edit trade' }), note, rules, zone, pick, el('div', { class: 'row' }, [save, saveOnly]), el('div', { class: 'row' }, [story, scr])]);
+    var scr = el('button', { class: 'btn ghost small', type: 'button', text: '\ud83c\udfac Video script' });
+    scr.addEventListener('click', function () { openScript(Object.assign({}, t, { note: note.value.trim() || t.note })); });
+    var box = el('div', { class: 'edit-trade' }, [el('span', { class: 'label', text: 'Edit trade' }), note, rules, zone, pick, el('div', { class: 'row' }, [save, saveOnly]), el('div', { class: 'row' }, [scr])]);
     box._setShot = function (f) { newShot = f; prev.src = URL.createObjectURL(f); prev.hidden = false; };
     wireDrop(zone, pick, box._setShot);
     function go(recap) {
@@ -2501,7 +2499,7 @@
   document.querySelectorAll('#calFilter button').forEach(function (b) { b.addEventListener('click', function () { tradeView = b.dataset.v; try { localStorage.setItem('farmView', tradeView); } catch (e) {} renderTrades(); }); });
   function renderTrades() {
     document.querySelectorAll('#calFilter button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === tradeView)); });
-    renderDaily(); renderWeek();
+    renderWeek();
     var ts = viewTrades(), wins = ts.filter(function (t) { return +t.pnl > 0; }), losses = ts.filter(function (t) { return +t.pnl < 0; });
     var month = isoLocal(new Date()).slice(0, 7);
     var mNet = ts.filter(function (t) { return t.date.slice(0, 7) === month; }).reduce(function (s, t) { return s + (+t.pnl); }, 0);
@@ -2667,34 +2665,9 @@
   });
 
   // ===================================================================
-  // DAILY GOAL + MAX LOSS, SAT OUT, WEEKLY REVIEW, STORY CARD, VIDEO SCRIPT
+  // SAT OUT, WEEKLY REVIEW, VIDEO SCRIPT
   // ===================================================================
   function todayKey() { return isoLocal(new Date()); }
-  function walkedAway(date) {
-    var g = S.daily && +S.daily.goal; if (!g) return false;
-    var ts = S.trades.filter(function (t) { return t.date === date; }).sort(function (a, b) { return String(a.created || '').localeCompare(String(b.created || '')); }), cum = 0, hit = -1;
-    ts.forEach(function (t, i) { cum += +t.pnl || 0; if (hit === -1 && cum >= g) hit = i; });
-    return hit !== -1 && hit === ts.length - 1;
-  }
-  var dailyEdit = false;
-  function renderDaily() {
-    var box = $('dailyBar'); if (!box) return; box.innerHTML = '';
-    var dl = S.daily || {}, d = todayKey(), tp = S.trades.filter(function (t) { return t.date === d; }).reduce(function (a, t) { return a + (+t.pnl || 0); }, 0);
-    if (dailyEdit || (!dl.goal && !dl.maxLoss)) {
-      var g = el('input', { type: 'number', step: '50', placeholder: 'Daily goal, e.g. 1200', value: dl.goal ? String(dl.goal) : '', 'aria-label': 'Daily goal' }), m = el('input', { type: 'number', step: '50', placeholder: 'Max loss, e.g. 800', value: dl.maxLoss ? String(dl.maxLoss) : '', 'aria-label': 'Daily max loss' }), ok = el('button', { class: 'btn small', type: 'button', text: 'Save' });
-      ok.addEventListener('click', function () { var gv = Math.abs(parseFloat(g.value)) || 0, mv = Math.abs(parseFloat(m.value)) || 0; if (!gv || !mv) { toast('Add both numbers.'); return; } dailyEdit = false; S.daily = { goal: gv, maxLoss: mv }; dbSet('settings/daily', S.daily).then(function () { toast('Daily goal and max loss saved.'); }); renderDaily(); });
-      box.appendChild(el('span', { class: 'label', text: 'Set your daily goal and max loss' })); box.appendChild(el('div', { class: 'row' }, [g, m, ok])); return;
-    }
-    var line = 'Today ' + money(Math.round(tp), true) + ' · goal ' + money(dl.goal) + ' · max loss -' + money(dl.maxLoss).replace('$', '$');
-    var ed = el('button', { class: 'btn ghost small', type: 'button', text: 'Edit' }); ed.addEventListener('click', function () { dailyEdit = true; renderDaily(); });
-    box.appendChild(el('div', { class: 'row between' }, [el('b', { text: line }), ed]));
-    box.appendChild(tp >= 0 ? bar(tp / dl.goal * 100) : bar(-tp / dl.maxLoss * 100, 'danger'));
-    var msg = null;
-    if (tp <= -dl.maxLoss) msg = el('span', { class: 'stop', text: '🛑 Max loss hit. You’re done for today.' });
-    else if (tp <= -dl.maxLoss * .75) msg = el('span', { class: 'warn', text: '⚠️ ' + money(Math.round(dl.maxLoss + tp)) + ' from your max loss. Size down or walk away.' });
-    else if (tp >= dl.goal) msg = el('span', { class: 'hit', text: walkedAway(d) ? '🎯 Goal hit and you walked away. +15 XP' : '🎯 Goal hit. Walk away now for +15 XP.' });
-    if (msg) box.appendChild(msg);
-  }
   $('satOut').addEventListener('click', function () {
     var d = todayKey(), cur = S.days[d] || {}, next = Object.assign({}, cur, { date: d, nt: !cur.nt }); S.days[d] = next;
     dbSet('days/' + d, next).then(function () { toast(next.nt ? 'Sat out today. +10 XP for discipline 🧠' : 'Sat-out removed.'); });
@@ -2733,32 +2706,6 @@
     function done() { m.remove(); } close.addEventListener('click', done); m.addEventListener('click', function (e) { if (e.target === m) done(); });
     return box;
   }
-  // story card
-  function wrapText(g, text, x, y, maxW, lh, maxLines) { var words = String(text).split(/\s+/), line = '', n = 0; for (var i = 0; i < words.length; i++) { var test = line ? line + ' ' + words[i] : words[i]; if (g.measureText(test).width > maxW && line) { g.fillText(line, x, y); y += lh; line = words[i]; if (++n >= maxLines - 1) { line += '…'; break; } } else line = test; } g.fillText(line, x, y); }
-  function storyCard(t) {
-    var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; var g = cv.getContext('2d'), win = +t.pnl >= 0;
-    var gr = g.createLinearGradient(0, 0, 0, 1920); gr.addColorStop(0, '#0a0a0b'); gr.addColorStop(1, win ? '#0c2417' : '#2a0e0c'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
-    g.fillStyle = '#a3a3a8'; g.font = '600 40px Archivo, Arial, sans-serif'; g.fillText('BNBPROFITS', 80, 140);
-    var dt = new Date(t.date + 'T12:00:00'); g.fillText(dt.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }).toUpperCase(), 80, 200);
-    g.fillStyle = win ? '#3ddc84' : '#ff5a4e'; g.font = '900 200px Archivo, Arial Black, sans-serif'; g.fillText(money(Math.round(+t.pnl), true), 70, 440);
-    g.fillStyle = '#f4f4f1'; g.font = '700 54px Archivo, Arial, sans-serif'; g.fillText([t.side, t.qty, t.sym].filter(Boolean).join(' '), 80, 540);
-    g.fillStyle = t.rules === 'no' ? '#ff8a3d' : '#3ddc84'; g.font = '700 44px Archivo, Arial, sans-serif'; g.fillText(t.rules === 'no' ? 'Broke my rules on this one' : 'Followed my rules ✅', 80, 620);
-    if (t.note) { g.fillStyle = '#d9d9dc'; g.font = 'italic 46px Archivo, Arial, sans-serif'; wrapText(g, '“' + t.note + '”', 80, 740, 920, 64, 4); }
-    g.fillStyle = '#6d6d73'; g.font = '600 40px Archivo, Arial, sans-serif'; g.fillText('@bnbgene · free Discord in bio', 80, 1820);
-    return new Promise(function (res) {
-      if (!t.shot || !t.shot.url) { cv.toBlob(res, 'image/png'); return; }
-      var im = new Image(); im.onload = function () { var bw = 920, bh = 640, sc = Math.min(bw / im.width, bh / im.height), w = im.width * sc, h = im.height * sc; g.fillStyle = '#16161a'; g.fillRect(70, 1020, 940, 660); g.drawImage(im, 80 + (bw - w) / 2, 1030 + (bh - h) / 2, w, h); try { cv.toBlob(res, 'image/png'); } catch (e) { res(null); } };
-      im.onerror = function () { cv.toBlob(res, 'image/png'); }; im.src = t.shot.url;
-    });
-  }
-  function openStory(t) {
-    storyCard(t).then(function (blob) {
-      if (!blob) { toast('Couldn’t make the card.'); return; }
-      var url = URL.createObjectURL(blob), save = el('button', { class: 'btn', type: 'button', text: 'Save image' });
-      save.addEventListener('click', function () { var dlP = (window.claude && window.claude.use) ? window.claude.use('downloads') : Promise.resolve(null); dlP.then(function (dl) { if (!dl) { toast('Press and hold the image to save it.'); return; } return dl.save({ filename: 'bnb-' + t.date + '.png', data: blob }).then(function () { toast('Saved 📱'); }, function (e) { if (!e || e.code !== 'declined') toast('Press and hold the image to save it.'); }); }); });
-      modal('Story card', [el('img', { src: url, alt: 'Story card for ' + t.date }), el('p', { class: 'muted', style: 'margin:0;font-size:.8rem', text: '1080×1920, ready for IG and TikTok stories.' }), save]);
-    });
-  }
   // video script from a trade
   function templateScript(t) {
     var w = +t.pnl >= 0;
@@ -2787,7 +2734,6 @@
     Object.keys(dp).forEach(function (d) { if (dp[d] > 0) xp += 10; });
     xp += S.payouts.length * 100;
     Object.keys(S.days).forEach(function (k) { if (S.days[k].nt && !(dp[k] != null)) xp += 10; });
-    Object.keys(dp).forEach(function (d) { if (walkedAway(d)) xp += 15; });
     xp += S.skips.length * 15;
     Object.keys(S.days).forEach(function (k) { if (S.days[k].ig || S.days[k].tt) xp += 20; });
     xp = Math.max(0, xp);
