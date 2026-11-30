@@ -1833,7 +1833,10 @@
     pro: { label: 'PRO', ddType: 'intraday', split: .8, note: 'Intraday trailing drawdown (open profit counts) that stops at your starting balance. Build the buffer first (start + drawdown), then withdraw anything above it daily at 80/20. No consistency rule. Withdrawals of $250 or less cost $50.' },
     proplus: { label: 'PRO+ (live)', ddType: 'eod', split: .9, note: 'Live funded. End-of-day trailing drawdown, 90/10 profit split, no withdrawal buffer, so any profit above your starting balance can come out.' }
   };
-  function acctTrades(a) { return S.trades.filter(function (t) { return t.acct === a.name && (!a.start || t.date >= a.start); }); }
+  function acctTrades(a) { return S.trades.filter(function (t) { return (t.acct === a.name || (t.alsoAccts || []).indexOf(a.name) !== -1) && (!a.start || t.date >= a.start); }); }
+  // copy trading: one logged trade counts on every active account
+  function activeAccts() { return S.accounts.filter(function (a) { return a.active !== false; }).sort(function (a, b) { return String(b.start).localeCompare(String(a.start)) || String(a.name).localeCompare(String(b.name)); }); }
+  function resolveAcct(v) { if (v !== '__all__') return { acct: v, a: S.accounts.filter(function (x) { return x.name === v; })[0], also: [] }; var aa = activeAccts(); return { acct: aa[0] ? aa[0].name : '', a: aa[0], also: aa.slice(1).map(function (x) { return x.name; }) }; }
   function acctStats(a) {
     var ts = acctTrades(a), byDay = {};
     ts.forEach(function (t) { byDay[t.date] = (byDay[t.date] || 0) + (+t.pnl || 0); });
@@ -1894,8 +1897,9 @@
       box.appendChild(el('div', { class: 'acct' }, keep));
     });
     var pastEl = pastAccounts(); if (pastEl) box.appendChild(pastEl);
-    var sel = $('tAcct'); if (sel) { var cur = sel.value; sel.innerHTML = ''; accts.forEach(function (a) { sel.appendChild(el('option', { value: a.name, text: a.name })); }); sel.appendChild(el('option', { value: '', text: 'Other / none' })); if (cur && accts.some(function (a) { return a.name === cur; })) sel.value = cur; }
-    var imp = $('impAcct'); if (imp) { imp.innerHTML = ''; accts.forEach(function (a) { imp.appendChild(el('option', { value: a.name, text: a.name })); }); }
+    var copyOpt = accts.length > 1 ? 'All ' + accts.length + ' (copy traded)' : null;
+    var sel = $('tAcct'); if (sel) { var cur = sel.value; sel.innerHTML = ''; if (copyOpt) sel.appendChild(el('option', { value: '__all__', text: copyOpt })); accts.forEach(function (a) { sel.appendChild(el('option', { value: a.name, text: a.name })); }); sel.appendChild(el('option', { value: '', text: 'Other / none' })); if (cur && (cur === '__all__' ? copyOpt : accts.some(function (a) { return a.name === cur; }))) sel.value = cur; }
+    var imp = $('impAcct'); if (imp) { var curI = imp.value; imp.innerHTML = ''; if (copyOpt) imp.appendChild(el('option', { value: '__all__', text: copyOpt })); accts.forEach(function (a) { imp.appendChild(el('option', { value: a.name, text: a.name })); }); if (curI) imp.value = curI; }
   }
   function balanceBtn(a, st) {
     var b = el('button', { class: 'btn ghost small', type: 'button', text: 'Match my real balance' });
@@ -1957,19 +1961,19 @@
   function tvDate(s) { var m = String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?/); if (!m) { var d = new Date(s); return isNaN(d) ? null : d; } return new Date(+m[3], +m[1] - 1, +m[2], +m[4], +m[5], +(m[6] || 0)); }
   $('impFile').addEventListener('change', function () {
     var f = this.files && this.files[0]; if (!f) return;
-    var acct = $('impAcct').value, a = S.accounts.filter(function (x) { return x.name === acct; })[0];
+    var ra = resolveAcct($('impAcct').value), acct = ra.acct, a = ra.a;
     if (!S.db) { toast('Open the farm from your sidebar to import.'); return; }
     var rd = new FileReader();
-    rd.onload = function () { importText(String(rd.result), acct, a); $('impFile').value = ''; };
+    rd.onload = function () { importText(String(rd.result), acct, a, ra.also); $('impFile').value = ''; };
     rd.readAsText(f);
   });
   $('impPasteBtn').addEventListener('click', function () {
-    var acct = $('impAcct').value, a = S.accounts.filter(function (x) { return x.name === acct; })[0], txt = $('impPaste').value.trim();
+    var ra = resolveAcct($('impAcct').value), acct = ra.acct, a = ra.a, txt = $('impPaste').value.trim();
     if (!txt) { toast('Paste the Tradovate Performance CSV first.'); return; }
     if (!S.db) { toast('Open the farm from your sidebar to import.'); return; }
-    importText(txt.indexOf(',') === -1 && txt.indexOf('\t') !== -1 ? txt.replace(/\t/g, ',') : txt, acct, a); $('impPaste').value = '';
+    importText(txt.indexOf(',') === -1 && txt.indexOf('\t') !== -1 ? txt.replace(/\t/g, ',') : txt, acct, a, ra.also); $('impPaste').value = '';
   });
-  function importText(text, acct, a) {
+  function importText(text, acct, a, also) {
     {
       var rows = parseCSV(text), h = rows.shift().map(function (x) { return x.trim().toLowerCase(); });
       function col(n) { return h.indexOf(n); }
@@ -1985,6 +1989,7 @@
       });
       if (!adds.length) { $('impMsg').textContent = 'No new trades in that file (already imported or empty).'; return; }
       $('impMsg').textContent = 'Importing ' + adds.length + ' trades…';
+      if (also && also.length) adds.forEach(function (t) { t.alsoAccts = also; });
       var chain = Promise.resolve();
       adds.forEach(function (t, i) { chain = chain.then(function () { return S.db.doc('trades/' + ('t' + t.src).slice(0, 180)).set(t); }); });
       chain.then(function () { $('impMsg').textContent = 'Imported ' + adds.length + ' trades into ' + acct + '. Set “Followed my rules?” on any you broke.'; toast('Imported ' + adds.length + ' trades'); fireRecap(true); })
@@ -2474,7 +2479,7 @@
       x.addEventListener('click', function () { confirmDel(x, function () { dbDel('trades/' + t._id); }); });
       x.addEventListener('click', function (e) { e.stopPropagation(); });
       var row = el('div', { class: 'li click', title: 'Tap to add notes or a screenshot' }, [
-        el('div', { style: 'min-width:0' }, [el('div', null, [el('span', { class: 'ic', text: t.rules === 'no' ? '⚠️' : '✅', 'aria-hidden': 'true' }), t.shot ? el('span', { class: 'ic', text: '📸', title: 'Has a screenshot' }) : null, t.date + ' · ' + t.side + ' ' + t.qty + ' ' + t.sym + (t.rules === 'no' ? ' · broke rules' : ''), t.check ? el('span', { class: 'ckb' + (t.check.aplus ? ' ap' : ''), text: t.check.aplus ? 'A+' : t.check.done + '/' + t.check.total }) : null]), el('div', { class: 'sub', text: [t.acct, t.note].filter(Boolean).join(' · ') || ' ' })]),
+        el('div', { style: 'min-width:0' }, [el('div', null, [el('span', { class: 'ic', text: t.rules === 'no' ? '⚠️' : '✅', 'aria-hidden': 'true' }), t.shot ? el('span', { class: 'ic', text: '📸', title: 'Has a screenshot' }) : null, t.date + ' · ' + t.side + ' ' + t.qty + ' ' + t.sym + (t.rules === 'no' ? ' · broke rules' : ''), t.check ? el('span', { class: 'ckb' + (t.check.aplus ? ' ap' : ''), text: t.check.aplus ? 'A+' : t.check.done + '/' + t.check.total }) : null]), el('div', { class: 'sub', text: [t.acct ? t.acct + (t.alsoAccts && t.alsoAccts.length ? ' + ' + t.alsoAccts.length + ' copied' : '') : '', t.note].filter(Boolean).join(' · ') || ' ' })]),
         el('b', { class: 'num ' + (+t.pnl >= 0 ? 'pos' : 'neg'), text: money(+t.pnl, true) }), x
       ]);
       row.addEventListener('click', function (e) { if (e.target.closest('.edit-trade')) return; openEdit(row, t); });
@@ -2534,13 +2539,14 @@
   }
   $('tDate').value = isoLocal(new Date());
   $('recapNow').addEventListener('click', function () { fireRecap(true); });
-  $('tAcct').addEventListener('change', function () { var a = S.accounts.filter(function (x) { return x.name === $('tAcct').value; })[0]; if (a) $('tType').value = a.stage === 'test' ? 'eval' : 'funded'; });
+  $('tAcct').addEventListener('change', function () { var a = resolveAcct($('tAcct').value).a; if (a) $('tType').value = a.stage === 'test' ? 'eval' : 'funded'; });
   $('tradeForm').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!S.db) { toast('Open the farm from your sidebar to save.'); return; }
     var pnl = parseFloat($('tPnl').value); if (isNaN(pnl)) { toast('Add the P&L in dollars, like 640 or -220.'); return; }
     var t = { date: $('tDate').value, sym: $('tSym').value, side: $('tSide').value, qty: Math.max(1, parseInt($('tQty').value, 10) || 1), pnl: pnl, acct: $('tAcct').value.trim(), rules: $('tRules').value, note: $('tNote').value.trim(), created: new Date().toISOString() };
     t.type = $('tType').value;
+    if (t.acct === '__all__') { var ra = resolveAcct('__all__'); t.acct = ra.acct; if (ra.also.length) t.alsoAccts = ra.also; }
     if (S.pendingCheck) t.check = S.pendingCheck;
     var shotBlob = S.shot;
     (shotBlob ? uploadShot(shotBlob) : Promise.resolve(null)).then(function (sh) { if (sh) t.shot = sh; return dbSet('trades/t' + Date.now().toString(36), t); }).then(function () { setShot(null); toast((pnl >= 0 ? 'Saved. ' : 'Saved. Red days count too. ') + (t.rules === 'no' ? '-5 XP (broke rules)' : '+' + (10 + (t.note && t.shot ? 10 : 0) + (t.check ? 5 : 0)) + ' XP')); fireRecap(false); $('tPnl').value = ''; $('tNote').value = ''; S.pendingCheck = null; renderPendingCheck(); ck.ticks = {}; ckSaveTicks(); });
