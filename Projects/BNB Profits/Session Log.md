@@ -3,6 +3,9 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-11-30
+**Did:** Farm: blown accounts show in Past accounts, log once for copy-traded accounts, EVAL tag on eval days, Eval/Funded view filter, weekly totals, "sat out" days, rules-broken days, health light, weekly review, video scripts, weather. (Daily goal/max loss and story card were dropped.)
+
 ## 2026-11-27
 **Did:** Farm went open-world: XP, ranks and level unlocks, plus a car, missions, heat, minimap, phone, cash counter, radio and safehouse. All live (refresh the farm).
 
