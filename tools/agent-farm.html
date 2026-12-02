@@ -423,7 +423,18 @@
   <section class="view" id="v-checklist" hidden>
     <div class="panel vcheat">
       <div class="row between"><h2>📌 Value area cheat sheet</h2><span class="label">Mark yesterday's VAH · POC · VAL (7:30 AM–2:00 PM MST). Monday = use Friday.</span></div>
-      <p style="margin:0;font-weight:700">At 7:30, ask: did price get back into value, or get rejected?</p>
+      <details class="fold" open>
+        <summary class="label">How to draw it (every morning, ~7:00 AM MST)</summary>
+        <ol class="vrules" style="margin-top:8px">
+          <li>On TradingView, pick the <b>Fixed Range Volume Profile</b> drawing tool (not the indicator).</li>
+          <li>Tap <b>yesterday's 7:30 AM candle</b>, drag to <b>yesterday's 2:00 PM candle</b> (MST). Monday = use Friday. After a holiday = last day the market was open.</li>
+          <li>Read 3 levels and draw a horizontal line on each: <b>VAH</b> = top of the bright/thick zone · <b>POC</b> = the longest bar · <b>VAL</b> = bottom of the bright/thick zone. (The top and bottom of the box are just the day's high/low, not VAH/VAL.)</li>
+          <li>Settings check: <b>Value Area = 70%</b>. The colored tags on the right price scale are your VWAP bands, not the profile.</li>
+          <li>Note where price is before 7:30: <b>above, inside, or below</b> value. Use the table below.</li>
+          <li>Summer (mid-March to early Nov): draw <b>6:30 AM to 1:00 PM MST</b> instead, and the market opens at 6:30.</li>
+        </ol>
+      </details>
+      <p style="margin:0;font-weight:700">At the open, ask: did price get back into value, or get rejected?</p>
       <div class="vt-wrap"><table class="vt">
         <thead><tr><th>Opens…</th><th>Gets <b>rejected</b> at the edge</th><th>Gets <b>back inside</b> and holds</th></tr></thead>
         <tbody>
@@ -436,6 +447,8 @@
         <li><b>VWAP must agree</b>: longs above it, shorts below it (ignore it the first 15–20 min).</li>
         <li><b>You're wrong</b> if a 15-min candle closes back through the level.</li>
         <li><b>Can't tell by 8:00 AM MST? No trade.</b></li>
+        <li><b>Entries:</b> levels tell you WHERE and which side. Your model (sweep, BOS on 5m, FVG, enter on 1m) tells you WHEN. Trend day = shallow FVG retest. Balance day = OTE at VWAP / VAH / VAL.</li>
+        <li><b>Targets:</b> partials at the first internal liquidity or SD -1, runner to SD -2 / -2.5 (reversal zone). Be done before the 8:00 AM new hour if possible.</li>
       </ol>
     </div>
     <div class="grid2">
