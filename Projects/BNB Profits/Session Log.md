@@ -3,6 +3,10 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-01
+**Did:** Pinned a **value area cheat sheet** on the Farm's Checklist tab, with how-to-draw steps and the failed-break rule.
+**Decided:** Size micro contracts from the stop, not a fixed 5. At $10/point, a 40–80 pt stop risks about $300 with 2–4 contracts.
+
 ## 2026-11-30
 **Did:** Farm: blown accounts show in Past accounts, log once for copy-traded accounts, EVAL tag on eval days, Eval/Funded view filter, weekly totals, "sat out" days, rules-broken days, health light, weekly review, video scripts, weather. (Daily goal/max loss and story card were dropped.)
 
