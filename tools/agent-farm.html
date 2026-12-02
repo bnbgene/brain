@@ -318,6 +318,12 @@
   .trophy-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
   .frame { border: 3px solid #d9a42b; background: linear-gradient(160deg, #1b1b1e, #111); padding: 10px; border-radius: 4px; box-shadow: inset 0 0 0 2px #3a2a0a; }
   .frame b { display: block; color: #3ddc84; font-size: 1.1rem; } .frame span { color: var(--muted); font-size: .74rem; }
+  .vcheat { border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); }
+  .vt-wrap { overflow-x: auto; }
+  .vt { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 520px; }
+  .vt th, .vt td { text-align: left; padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  .vt th { font-family: var(--mono); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+  .vrules { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: .88rem; }
   .acct-line { display: flex; justify-content: space-between; gap: 10px; font-size: .86rem; flex-wrap: wrap; }
   .acct-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: .86rem; align-items: baseline; }
   .goal-bar.danger i { background: var(--bad); }
@@ -415,6 +421,23 @@
 
   <!-- CHECKLIST -->
   <section class="view" id="v-checklist" hidden>
+    <div class="panel vcheat">
+      <div class="row between"><h2>📌 Value area cheat sheet</h2><span class="label">Mark yesterday's VAH · POC · VAL (7:30 AM–2:00 PM MST). Monday = use Friday.</span></div>
+      <p style="margin:0;font-weight:700">At 7:30, ask: did price get back into value, or get rejected?</p>
+      <div class="vt-wrap"><table class="vt">
+        <thead><tr><th>Opens…</th><th>Gets <b>rejected</b> at the edge</th><th>Gets <b>back inside</b> and holds</th></tr></thead>
+        <tbody>
+          <tr><td><b>Above value</b></td><td>🟢 <b>Long</b>: target the highs above</td><td>🔴 <b>Short</b>: target POC, then VAL</td></tr>
+          <tr><td><b>Below value</b></td><td>🔴 <b>Short</b>: target the lows below</td><td>🟢 <b>Long</b>: target POC, then VAH</td></tr>
+          <tr><td><b>Inside value</b></td><td><b>Fade the edges</b>: short above VAH, long below VAL</td><td><b>Breaks out &amp; holds</b>: trade with the breakout</td></tr>
+        </tbody>
+      </table></div>
+      <ol class="vrules">
+        <li><b>VWAP must agree</b>: longs above it, shorts below it (ignore it the first 15–20 min).</li>
+        <li><b>You're wrong</b> if a 15-min candle closes back through the level.</li>
+        <li><b>Can't tell by 8:00 AM MST? No trade.</b></li>
+      </ol>
+    </div>
     <div class="grid2">
       <div class="panel" id="ckRun">
         <div class="row between"><h2>Before every trade</h2><span class="label num" id="ckCount">0 / 0</span></div>
