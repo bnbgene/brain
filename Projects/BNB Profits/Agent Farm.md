@@ -32,6 +32,7 @@ Your BNB Profits command center, built as a pixel-island game. Each AI "agent" h
 - When paid: log the payout.
 
 ## Changes
+- 2026-12-01: Value area cheat sheet pinned on the Checklist tab (how to draw it, failed-break rule).
 - 2026-11-30: Blown accounts in Past accounts; log once for copy-traded accounts; EVAL tag; Eval/Funded filter; week totals; sat-out and rules-broken days; health light; weekly review; video scripts; weather.
 - 2026-11-27: Levels (XP, ranks, unlocks) and open-world features: car, missions, heat, minimap, phone, cash counter, radio, safehouse.
 - 2026-11-25: Payouts tab counts all payouts this year + all-time total; payouts can be excluded from the yearly goal.
