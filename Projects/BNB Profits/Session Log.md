@@ -3,6 +3,10 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-07
+**Did:** Drafted answers for an affiliate program application for @bnbgene.
+**Next:** Fill in the bracketed audience and traffic numbers, then submit.
+
 ## 2026-12-01
 **Did:** Pinned a **value area cheat sheet** on the Farm's Checklist tab, with how-to-draw steps and the failed-break rule.
 **Decided:** Size micro contracts from the stop, not a fixed 5. At $10/point, a 40–80 pt stop risks about $300 with 2–4 contracts.
