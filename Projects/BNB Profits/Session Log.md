@@ -3,6 +3,9 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-09
+**Tips (cutting call no-shows):** contact new leads within 15 minutes, book a specific time, send reminders, pre-qualify, and consider a $25–50 deposit.
+
 ## 2026-12-07
 **Did:** Drafted answers for an affiliate program application for @bnbgene.
 **Next:** Fill in the bracketed audience and traffic numbers, then submit.
