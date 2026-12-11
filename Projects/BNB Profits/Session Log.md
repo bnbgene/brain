@@ -3,6 +3,9 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-10 🤝
+**Did:** You're now a **TPT (Take Profit Trader) partner**, code **BNB**. Gene's AI bot knows about it and only shares the code when someone asks.
+
 ## 2026-12-09
 **Tips (cutting call no-shows):** contact new leads within 15 minutes, book a specific time, send reminders, pre-qualify, and consider a $25–50 deposit.
 
