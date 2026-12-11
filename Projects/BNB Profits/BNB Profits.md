@@ -22,6 +22,7 @@ Gene (@bnbgene) trades NQ futures full time. BNBProfits is the trading brand:
 | Site Preview | Older preview of the site | [open](https://claude.ai/artifact/N9iHmaar3Xfn3uNrymq7KX) |
 
 ## Key Decisions
+- 2026-12-10: Became a TPT partner, code **BNB**. The bot shares it only when asked.
 - 2026-11-16: Passed the TPT Test account; PRO is now the only active account.
 - 2026-11-12: Built the Agent Farm as the daily command center; agents auto-post to Discord. Live times in MST. Removed Tradeify code/affiliate copy.
 - 2026-11-13: Cleaned up the Discord layout (backup saved). Gene's AI bot answers after 30s.
@@ -31,7 +32,7 @@ Gene (@bnbgene) trades NQ futures full time. BNBProfits is the trading brand:
 - 2026-10-16: Added 24 controversial, relatable and business video ideas. Morning routine mixes in non-trading takes.
 
 ## Next Steps
-- [ ] Affiliate application: fill in the bracketed audience/traffic numbers in the BNB PROFITS chat draft, then submit
+- [x] ~~Affiliate application~~ → TPT partner, code BNB (2026-12-10). Was: fill in the bracketed audience/traffic numbers in the BNB PROFITS chat draft, then submit
 - [ ] Send the TPT payout certificates/screenshots for Nov 24 ($5,375.20) and Nov 25 ($1,780) to the BNB PROFITS chat
 - [ ] Monday 6:45 AM MST: check the first automatic daily bias post went out (Friday's didn't)
 - [ ] Set your payout goal number (Payouts tab) and tap "Match my real balance" on the TPT card
