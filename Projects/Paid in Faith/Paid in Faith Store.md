@@ -9,4 +9,5 @@ A clickable mock-up of the Shopify store: announcement bar, hero with the flame 
 Files: `store/index.html` + `store/designs.js` (all the shirt graphics are drawn in `designs.js`).
 
 ## Recent changes
+- 2026-12-11: Added the P logo to the header and footer, plus an Instagram link.
 - 2026-12-11: First draft with 10 products.

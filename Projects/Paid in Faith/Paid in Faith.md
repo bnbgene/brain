@@ -7,6 +7,11 @@
 ## Goal
 Launch a Christian streetwear brand, **Paid in Faith** (paidinfaith.us), on Shopify. Heavyweight tees and long sleeves, loud graphics, a scripture verse on every piece.
 
+## Brand basics
+- Instagram: **@paidinfaith.us** (new, 0 posts). Profile shows "PAID IN FAITH®".
+- Logo: a black ball with a white circle and a **P** (like an 8-ball). Redrawn as `designs/logo.png`; original screenshot `designs/ref-instagram-profile.png`.
+- ⚠️ Only use ® once the trademark is registered. Until then use ™.
+
 ## The big idea
 "Paid in full": on the cross Jesus said *Tetelestai* (John 19:30), the word written on a settled bill. The brand theme is **faith as currency**: receipts, banknotes, wax seals, "balance due $0.00".
 
@@ -47,3 +52,4 @@ Your original concept board: `designs/ref-concepts-board.png`.
 - [ ] Have a printer or designer check the print files (Claude's are drafts)
 - [ ] Choose blanks (heavyweight washed black + bone tee, black long sleeve with cuffs)
 - [ ] Set up Shopify on paidinfaith.us
+- [ ] Change ® to ™ on Instagram until the trademark is registered (or file for it)

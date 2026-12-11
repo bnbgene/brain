@@ -24,7 +24,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .bar{background:var(--red);color:#fff;text-align:center;font-weight:800;font-size:13px;padding:8px 16px;letter-spacing:.04em}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:20px;padding:10px max(4vw,16px)}
-.logo{font:400 34px/1 'Pirata One',serif;text-decoration:none;white-space:nowrap}
+.logo{font:400 34px/1 'Pirata One',serif;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
+.mark{width:38px;height:38px;display:inline-block}
+.mark svg{width:100%;height:100%;display:block}
 nav{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto}
 nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}
 nav a:hover{color:var(--ink)}
@@ -111,9 +113,9 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 </style>
 </head>
 <body>
-<div class="bar">DROP 001 · COMING SOON · FREE SHIPPING OVER $100</div>
+<div class="bar">DROP 001 · COMING SOON</div>
 <header><div class="hd">
-  <a class="logo" href="#top">Paid in Faith</a>
+  <a class="logo" href="#top"><span class="mark" id="mark1"></span>Paid in Faith</a>
   <nav aria-label="Main"><a href="#shop">Shop</a><a href="#shop" data-f="Drop 001">Drop 001</a><a href="#story">Our story</a><a href="#faq">Help</a></nav>
   <button class="cartbtn" id="cartBtn" aria-label="Open cart">Cart<b id="count">0</b></button>
 </div></header>
@@ -155,9 +157,9 @@ footer{border-top:1px solid var(--line);margin-top:24px}
 </main>
 
 <footer><div class="ft">
-  <div><span class="logo" style="font-size:28px">Paid in Faith</span><br>paidinfaith.us</div>
+  <div><span class="logo" style="font-size:28px"><span class="mark" id="mark2"></span>Paid in Faith</span><br>paidinfaith.us</div>
   <div>Shop · Our story · Shipping · Returns · Contact</div>
-  <div>Instagram · TikTok</div>
+  <div><a href="https://www.instagram.com/paidinfaith.us/">Instagram @paidinfaith.us</a> · TikTok</div>
 </div>
 <div class="draft">Draft preview. Prices, blanks and shipping terms are placeholders, and the cart and email form are not connected to a real store yet.</div></footer>
 
@@ -182,6 +184,7 @@ footer{border-top:1px solid var(--line);margin-top:24px}
   const byId = id => D.find(d => d.id === id);
 
   $('heroTee').innerHTML = PIF.mock(byId('crest'));
+  $('mark1').innerHTML = $('mark2').innerHTML = PIF.logo();
 
   const tags = ['All', 'Drop 001', 'From your board', 'New idea', 'Coming soon'];
   $('filters').innerHTML = tags.map(t => `<button aria-pressed="${t === filter}" data-t="${t}">${t}</button>`).join('');

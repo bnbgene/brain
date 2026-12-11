@@ -171,6 +171,15 @@ var PIF = (function () {
     return wrap(s);
   }
 
+
+  // Brand mark: the "P ball" from the Instagram profile picture, redrawn
+  function logo() {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#fff"/>' +
+      '<circle cx="46" cy="56" r="34" fill="' + C.ink + '"/><circle cx="56" cy="46" r="20" fill="#fff"/>' +
+      '<text x="56" y="56" font-family="Inter" font-weight="800" font-size="28" text-anchor="middle" fill="' + C.ink + '">P</text>' +
+      '<circle cx="24" cy="34" r="3" fill="' + C.ink + '"/></svg>';
+  }
+
   var designs = [
     { id: 'crest', name: 'Paid in Faith Flame Tee', price: 45, tee: 'black', fn: crest, tag: 'Drop 001', blurb: 'The first one. Flame crest with FAITH across the middle, the way you pictured it. Heavyweight washed black tee.' },
     { id: 'crest-ls', name: 'Paid in Faith Flame Long Sleeve', price: 55, tee: 'black', long: true, fn: crest, tag: 'Drop 001', blurb: 'Same flame crest on a black long sleeve with ribbed cuffs.' },
@@ -201,6 +210,6 @@ var PIF = (function () {
     return s + '</svg>';
   }
 
-  return { C: C, FONTS: FONTS, designs: designs, mock: mock };
+  return { C: C, FONTS: FONTS, designs: designs, mock: mock, logo: logo };
 })();
 if (typeof module !== 'undefined') module.exports = PIF;
