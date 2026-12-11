@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paid in Faith store draft</title>
+<meta name="claude:search" content="A draft streetwear clothing store for a faith-based brand, laid out like a Shopify shop. Visitors browse the first drop of graphic tees and a long sleeve, open a product, pick a size and add it to a working cart. Black and bone colours with flame red, condensed type and drawn shirt mockups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Pirata+One&family=Space+Mono:wght@400;700&family=Permanent+Marker&family=UnifrakturCook:wght@700&family=Yellowtail&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a streetwear drop, loud graphics, quiet store
+   IDEA a real Shopify drop shop: announcement bar, hero tee, product grid, cart drawer
+   PICTURE the flame crest tee, huge, on a black field
+   COLOUR black ground, bone ink, flame red accent, gold for small highlights
+   TYPE Pirata One wordmark, Anton display, Inter text
+   LAYOUT hero tee left with drop copy right on laptop; stacked on phone; grid 4/3/2 columns */
+:root{color-scheme:dark;--bg:#0e0d0c;--panel:#181614;--line:#2c2926;--ink:#f1e8d6;--mute:#a59d90;--red:#d11a21;--gold:#ffc23d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar{background:var(--red);color:#fff;text-align:center;font-weight:800;font-size:13px;padding:8px 16px;letter-spacing:.04em}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:20px;padding:10px max(4vw,16px)}
+.logo{font:400 34px/1 'Pirata One',serif;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.cartbtn{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:800;white-space:nowrap}
+.cartbtn b{background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px}
+.hero{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.stage{background:radial-gradient(circle at 50% 42%,#3a1d10 0,#1a1311 45%,var(--bg) 75%);border-radius:6px;aspect-ratio:1/1.05;display:grid;place-items:center;overflow:hidden}
+.stage svg{width:92%;height:auto;filter:drop-shadow(0 24px 30px #000)}
+.hero h1{font:400 clamp(52px,8vw,104px)/.92 Anton,sans-serif;margin:8px 0 18px;letter-spacing:.01em}
+.hero p{color:var(--mute);max-width:44ch;margin:0 0 22px}
+.tag{display:inline-block;border:1px solid var(--red);color:var(--red);border-radius:999px;font-weight:800;font-size:13px;padding:3px 12px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:14px 26px;min-height:48px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.notify{display:flex;gap:8px;margin-top:22px;max-width:440px}
+.notify input{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:4px;color:var(--ink);font-size:16px;padding:12px 14px;min-height:48px}
+.ok{color:var(--gold);font-weight:600;font-size:14px;min-height:22px;margin-top:8px}
+.band{padding:clamp(28px,4vw,64px) max(4vw,16px);max-width:1240px;margin:auto}
+.row{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h2{font:400 clamp(34px,4.6vw,52px)/1.05 Anton,sans-serif;margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;color:var(--mute)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}
+.card{background:none;border:0;padding:0;text-align:left}
+.ph{background:var(--panel);border-radius:4px;aspect-ratio:4/5;display:grid;place-items:center;position:relative;overflow:hidden;transition:background .2s}
+.ph svg{width:88%;height:auto}
+.card:hover .ph{background:#221f1c}
+.pill{position:absolute;left:10px;top:10px;background:var(--bg);border-radius:999px;font-size:12px;font-weight:800;padding:3px 10px}
+.pill.new{background:var(--red);color:#fff}
+.pill.soon{background:var(--gold);color:#111}
+.nm{font-weight:600;margin-top:10px;line-height:1.3}
+.pr{color:var(--mute);font-size:15px}
+.story{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:center}
+.story p{color:var(--mute);margin:0 0 14px;max-width:58ch}
+.big{font:400 clamp(60px,10vw,140px)/.9 'Pirata One',serif;color:var(--ink)}
+.big span{color:var(--red)}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.perks div{background:var(--panel);border-radius:4px;padding:18px}
+.perks b{display:block;font:400 22px/1.2 Anton,sans-serif;margin-bottom:4px}
+.perks span{color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:24px}
+.ft{max-width:1240px;margin:auto;padding:32px max(4vw,16px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;color:var(--mute);font-size:14px}
+.draft{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 28px}
+.scrim{position:fixed;inset:0;background:#000a;z-index:10;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--panel);z-index:11;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{font:400 28px Anton,sans-serif;margin:0}
+.x{background:none;border:0;font-size:28px;min-width:44px;min-height:44px}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.it{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .th{background:var(--bg);border-radius:4px;aspect-ratio:4/5;display:grid;place-items:center}
+.it .th svg{width:90%}
+.qty{display:flex;align-items:center;gap:4px;margin-top:4px}
+.qty button{background:var(--bg);border:1px solid var(--line);border-radius:4px;width:32px;height:32px}
+.empty{color:var(--mute);padding:28px 0}
+.df{padding:16px 20px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:800;margin-bottom:12px}
+.modal{position:fixed;inset:0;z-index:12;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.mbox{background:var(--panel);border-radius:6px;width:min(980px,100%);max-height:calc(100% - 16px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);position:relative}
+.mimg{background:var(--bg);display:grid;place-items:center;padding:20px}
+.mimg svg{width:100%;max-width:440px}
+.views{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.views button{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.views button[aria-pressed=true]{border-color:var(--ink)}
+.minfo{padding:28px 24px}
+.minfo h3{font:400 clamp(30px,3.6vw,42px)/1.05 Anton,sans-serif;margin:8px 0}
+.minfo p{color:var(--mute)}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.sizes button{background:none;border:1px solid var(--line);border-radius:4px;min-width:52px;min-height:44px;font-weight:700}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mx{position:absolute;right:6px;top:6px}
+.det{border-top:1px solid var(--line);margin-top:18px;padding-top:10px;color:var(--mute);font-size:15px}
+.det summary{cursor:pointer;font-weight:600;color:var(--ink);padding:6px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:4px;font-weight:700;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.perks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero,.story,.mbox{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}.cartbtn{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.drawer,.toast,.ph{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar">DROP 001 · COMING SOON · FREE SHIPPING OVER $100</div>
+<header><div class="hd">
+  <a class="logo" href="#top">Paid in Faith</a>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#shop" data-f="Drop 001">Drop 001</a><a href="#story">Our story</a><a href="#faq">Help</a></nav>
+  <button class="cartbtn" id="cartBtn" aria-label="Open cart">Cart<b id="count">0</b></button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="stage" id="heroTee"></div>
+  <div>
+    <span class="tag">Drop 001</span>
+    <h1>PAID IN<br>FAITH</h1>
+    <p>The flame crest tee and long sleeve. Heavyweight, washed black, printed front and back. Limited first run.</p>
+    <div class="cta"><button class="btn red" data-open="crest">Shop the tee · $45</button><button class="btn alt" data-open="crest-ls">Long sleeve · $55</button></div>
+    <form class="notify" id="notify"><input id="email" type="email" required placeholder="Email for drop alerts" aria-label="Email for drop alerts"><button class="btn">Notify me</button></form>
+    <div class="ok" id="ok" role="status"></div>
+  </div>
+</section>
+
+<section class="band" id="shop">
+  <div class="row"><h2>Shop all</h2><div class="filters" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="band story" id="story">
+  <div class="big">Paid in <span>Faith.</span></div>
+  <div>
+    <p>Everything we have was paid for. Not by luck, not by hustle alone, but by grace. On the cross Jesus said "Tetelestai", the word written on a bill once it was settled: paid in full.</p>
+    <p>Paid in Faith makes heavyweight streetwear for people who move with that. Loud graphics, scripture on every piece, built to be worn hard.</p>
+    <a class="btn alt" href="#shop">See the drop</a>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="perks">
+    <div><b>Heavyweight blanks</b><span>Boxy fit, 6.5 oz cotton, garment washed for a broken-in look.</span></div>
+    <div><b>Scripture on every piece</b><span>Each design carries the verse it comes from, printed under the graphic.</span></div>
+    <div><b>Shipping and returns</b><span>Ships in 5 to 7 business days. Free exchanges within 30 days.</span></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="ft">
+  <div><span class="logo" style="font-size:28px">Paid in Faith</span><br>paidinfaith.us</div>
+  <div>Shop · Our story · Shipping · Returns · Contact</div>
+  <div>Instagram · TikTok</div>
+</div>
+<div class="draft">Draft preview. Prices, blanks and shipping terms are placeholders, and the cart and email form are not connected to a real store yet.</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="dh"><h3>Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df"><div class="tot"><span>Subtotal</span><span id="sub">$0.00</span></div><button class="btn red" id="checkout" style="width:100%;justify-content:center">Checkout</button><div class="ok" id="coMsg"></div></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="designs.js"></script>
+<script>
+{
+  const D = PIF.designs, $ = id => document.getElementById(id);
+  const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+  const money = n => '$' + n.toFixed(2);
+  let cart = [], filter = 'All', toastT;
+  try { cart = JSON.parse(localStorage.getItem('pif-cart') || '[]').filter(i => D.some(d => d.id === i.id)); } catch (e) { cart = []; }
+  const save = () => { try { localStorage.setItem('pif-cart', JSON.stringify(cart)); } catch (e) {} };
+  const byId = id => D.find(d => d.id === id);
+
+  $('heroTee').innerHTML = PIF.mock(byId('crest'));
+
+  const tags = ['All', 'Drop 001', 'From your board', 'New idea', 'Coming soon'];
+  $('filters').innerHTML = tags.map(t => `<button aria-pressed="${t === filter}" data-t="${t}">${t}</button>`).join('');
+  function grid() {
+    $('grid').innerHTML = D.filter(d => filter === 'All' || d.tag === filter).map(d => `
+      <button class="card" data-open="${d.id}">
+        <div class="ph"><span class="pill ${d.soon ? 'soon' : d.tag === 'New idea' ? 'new' : ''}">${d.tag}</span>${PIF.mock(d)}</div>
+        <div class="nm">${d.name}</div><div class="pr">${d.soon ? 'Coming soon' : money(d.price)}</div>
+      </button>`).join('');
+  }
+  grid();
+  $('filters').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filter = b.dataset.t;
+    $('filters').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    grid();
+  });
+  document.querySelector('nav a[data-f]').addEventListener('click', () => { $('filters').querySelector('[data-t="Drop 001"]').click(); });
+
+  let cur = null, size = 'L', view = 'front';
+  function openP(id) {
+    cur = byId(id); view = 'front';
+    const d = cur;
+    $('mbox').innerHTML = `
+      <button class="x mx" id="mClose" aria-label="Close">×</button>
+      <div class="mimg"><div style="width:100%"><div id="mShot">${PIF.mock(d, view)}</div>
+        <div class="views"><button aria-pressed="true" data-v="front">Front</button><button aria-pressed="false" data-v="back">Back</button></div></div></div>
+      <div class="minfo">
+        <span class="tag">${d.tag}</span>
+        <h3 id="mName">${d.name}</h3>
+        <div style="font-size:22px;font-weight:800">${d.soon ? 'Coming soon' : money(d.price)}</div>
+        <p>${d.blurb}</p>
+        <div style="font-weight:600">Size</div>
+        <div class="sizes" id="sizes">${SIZES.map(s => `<button aria-pressed="${s === size}" data-s="${s}">${s}</button>`).join('')}</div>
+        ${d.soon ? '<button class="btn alt" id="add" style="width:100%;justify-content:center">Notify me when it drops</button>' : '<button class="btn red" id="add" style="width:100%;justify-content:center">Add to cart</button>'}
+        <details class="det"><summary>Fit and fabric</summary>Boxy, slightly cropped fit. Size up for oversized. 100% cotton, 6.5 oz, garment washed. Front print${d.long ? ', ribbed cuffs' : ''}, small crest on the back neck.</details>
+        <details class="det"><summary>Shipping</summary>Made to order for the drop. Ships in 5 to 7 business days.</details>
+      </div>`;
+    $('modal').classList.add('on'); $('scrim').classList.add('on');
+    $('mClose').focus();
+  }
+  function closeP() { $('modal').classList.remove('on'); if (!$('drawer').classList.contains('on')) $('scrim').classList.remove('on'); }
+  $('modal').addEventListener('click', e => {
+    if (e.target === $('modal') || e.target.id === 'mClose') return closeP();
+    const s = e.target.closest('[data-s]'), v = e.target.closest('[data-v]');
+    if (s) { size = s.dataset.s; $('sizes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === s)); }
+    if (v) { view = v.dataset.v; $('mShot').innerHTML = PIF.mock(cur, view); v.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === v)); }
+    if (e.target.id === 'add') {
+      if (cur.soon) { toast("We'll let you know when it drops"); return closeP(); }
+      const f = cart.find(i => i.id === cur.id && i.size === size);
+      f ? f.q++ : cart.push({ id: cur.id, size, q: 1 });
+      save(); renderCart(); closeP(); openCart();
+    }
+  });
+  document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o && !o.closest('.modal')) openP(o.dataset.open); });
+
+  function renderCart() {
+    $('count').textContent = cart.reduce((a, i) => a + i.q, 0);
+    $('items').innerHTML = cart.length ? cart.map((i, k) => { const d = byId(i.id); return `
+      <div class="it"><div class="th">${PIF.mock(d)}</div>
+        <div><div style="font-weight:600;line-height:1.3">${d.name}</div><div class="pr">Size ${i.size}</div>
+          <div class="qty"><button data-k="${k}" data-d="-1" aria-label="One less">−</button><span style="min-width:24px;text-align:center">${i.q}</span><button data-k="${k}" data-d="1" aria-label="One more">+</button></div></div>
+        <div style="font-weight:700;white-space:nowrap">${money(d.price * i.q)}</div></div>`; }).join('')
+      : '<div class="empty">Your cart is empty. The drop is waiting.</div>';
+    $('sub').textContent = money(cart.reduce((a, i) => a + byId(i.id).price * i.q, 0));
+    $('coMsg').textContent = '';
+  }
+  $('items').addEventListener('click', e => {
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    const i = cart[+b.dataset.k]; i.q += +b.dataset.d;
+    if (i.q < 1) cart.splice(+b.dataset.k, 1);
+    save(); renderCart();
+  });
+  function openCart() { $('drawer').classList.add('on'); $('scrim').classList.add('on'); }
+  function closeCart() { $('drawer').classList.remove('on'); if (!$('modal').classList.contains('on')) $('scrim').classList.remove('on'); }
+  $('cartBtn').addEventListener('click', openCart);
+  $('closeCart').addEventListener('click', closeCart);
+  $('scrim').addEventListener('click', () => { closeCart(); closeP(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); closeP(); } });
+  $('checkout').addEventListener('click', () => { $('coMsg').textContent = cart.length ? 'Draft only: checkout turns on once this is built in Shopify.' : 'Add something first.'; });
+  $('notify').addEventListener('submit', e => { e.preventDefault(); $('ok').textContent = "You're on the list (draft: not connected to email yet)."; $('email').value = ''; });
+  function toast(m) { $('toast').textContent = m; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 2200); }
+  renderCart();
+}
+</script>
+</body>
+</html>
