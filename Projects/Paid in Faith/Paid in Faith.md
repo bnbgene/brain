@@ -42,11 +42,12 @@ Your original concept board: `designs/ref-concepts-board.png`.
 
 ## Key Decisions
 - 2026-12-11: Brand name Paid in Faith. Colours black, bone, flame red, gold. Wordmark in blackletter.
+- 2026-12-11: Store look = adctd.xyz: plain white Shopify shop, the shirts do the talking.
 - 2026-12-11: Don't copy other brands' logos (BIC pen, Harley-Davidson shield, MAD's Alfred E. Neuman, ESRB rating). They sue. Every design here is redrawn in our own shapes.
 - 2026-12-11: Pinterest designs on the board are other artists' work: use the sayings, not their artwork.
 
 ## Next Steps
-- [ ] Send screenshots of adctd.xyz (Claude couldn't open it) so the store can match it
+- [x] Store matched to adctd.xyz (white, minimal, Shopify)
 - [ ] Send the rest of the brand brainstorm
 - [ ] Pick the final Drop 001 designs and prices
 - [ ] Have a printer or designer check the print files (Claude's are drafts)
