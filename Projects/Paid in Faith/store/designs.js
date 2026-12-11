@@ -23,6 +23,11 @@ var PIF = (function () {
       T.push({ x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a), rot: dir * 180 / Math.PI + 90,
         w: (62 + r() * 26) * size, h: (60 + 85 * up + r() * 50) * size, c: (r() < .5 ? -1 : 1) * (14 + r() * 22) * size });
     }
+    var gid = 'f' + (o.seed || 7);
+    var defs = '<defs>' +
+      '<radialGradient id="' + gid + 'r" gradientUnits="userSpaceOnUse" cx="' + cx + '" cy="' + cy + '" r="' + (rx * 1.9) + '"><stop offset=".35" stop-color="#ff4a1c"/><stop offset=".75" stop-color="#c8161d"/><stop offset="1" stop-color="#6e0709"/></radialGradient>' +
+      '<radialGradient id="' + gid + 'o" gradientUnits="userSpaceOnUse" cx="' + cx + '" cy="' + cy + '" r="' + (rx * 1.6) + '"><stop offset=".4" stop-color="#ffb428"/><stop offset="1" stop-color="#ef4e14"/></radialGradient>' +
+      '<radialGradient id="' + gid + 'y" gradientUnits="userSpaceOnUse" cx="' + cx + '" cy="' + cy + '" r="' + (rx * 1.35) + '"><stop offset=".5" stop-color="#fff6c4"/><stop offset="1" stop-color="#ffc23d"/></radialGradient></defs>';
     function layer(s, fill, stroke) {
       var core = '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx * (.55 + s * .45) + '" ry="' + ry * (.55 + s * .45) + '"/>';
       var t = T.map(function (q) { return '<path transform="translate(' + q.x + ',' + q.y + ') rotate(' + q.rot + ')" d="' + tongue(q.w * s, q.h * s, q.c * s) + '"/>'; }).join('');
@@ -30,7 +35,7 @@ var PIF = (function () {
       if (stroke) g += '<g fill="' + C.ink + '" stroke="' + C.ink + '" stroke-width="14" stroke-linejoin="round">' + core + t + '</g>';
       return g + '<g fill="' + fill + '">' + core + t + '</g>';
     }
-    return layer(1, C.red, true) + layer(.74, C.orange) + layer(.46, C.gold);
+    return defs + layer(1, 'url(#' + gid + 'r)', true) + layer(.74, 'url(#' + gid + 'o)') + layer(.46, 'url(#' + gid + 'y)');
   }
 
   var FONTS = "https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Pirata+One&family=Space+Mono:wght@400;700&family=Permanent+Marker&family=UnifrakturCook:wght@700&family=Yellowtail&family=Herr+Von+Muellerhoff&display=swap";
@@ -45,13 +50,14 @@ var PIF = (function () {
     s += '<path d="' + shield + '" fill="' + C.ink + '" stroke="' + C.ink + '" stroke-width="22"/>';
     s += '<path d="' + shield + '" fill="' + C.ink + '" stroke="' + C.red + '" stroke-width="10"/>';
     s += '<path d="M190,205 H410 V330 C410,405 357,440 300,470 C243,440 190,405 190,330 Z" fill="none" stroke="' + C.bone + '" stroke-width="2.5"/>';
-    s += t(300, 278, 'PAID IN', 'Anton', 50, C.gold, 'letter-spacing="5"');
+    s += '<defs><linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d9d6d0"/><stop offset=".5" stop-color="#8d8a85"/><stop offset=".62" stop-color="#e9e6e0"/><stop offset="1" stop-color="#b9b5ae"/></linearGradient><linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#ffc23d"/><stop offset=".55" stop-color="#c98a12"/><stop offset="1" stop-color="#ffd76a"/></linearGradient></defs>';
+    s += t(300, 278, 'PAID IN', 'Anton', 50, 'url(#goldg)', 'letter-spacing="5" stroke="#3a2205" stroke-width="2"');
     // ribbon with folded tails
     s += '<path d="M72,322 H132 V392 H72 L94,357 Z" fill="' + C.blood + '" stroke="' + C.ink + '" stroke-width="6" stroke-linejoin="round"/>';
     s += '<path d="M528,322 H468 V392 H528 L506,357 Z" fill="' + C.blood + '" stroke="' + C.ink + '" stroke-width="6" stroke-linejoin="round"/>';
     s += '<path d="M112,296 C200,286 400,286 488,296 V370 C400,360 200,360 112,370 Z" fill="' + C.ink + '" stroke="' + C.bone + '" stroke-width="6"/>';
     s += t(305, 359, 'FAITH', 'Anton', 78, C.red, 'letter-spacing="10"');
-    s += t(300, 355, 'FAITH', 'Anton', 78, C.bone, 'letter-spacing="10"');
+    s += t(300, 355, 'FAITH', 'Anton', 78, 'url(#chrome)', 'letter-spacing="10" stroke="' + C.ink + '" stroke-width="2"');
     s += t(300, 410, 'EST. 2026', 'Anton', 24, C.bone, 'letter-spacing="6"');
     s += '<path d="M300,422 v34 M290,433 h20" stroke="' + C.red + '" stroke-width="5"/>';
     return wrap(s);
