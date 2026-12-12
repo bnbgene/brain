@@ -3,6 +3,11 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-11/12 🎁
+**Giveaway:** 3 free **$50K TPT evals** for the Discord. Winners get picked live on stream **Fri Dec 18** from everyone who reacted 🎉 (an early preview draw doesn't count; nobody was told).
+**How winners claim:** each registers at TPT and sends their TPT email + plan (Classic, Intraday or EOD) → you email TPT the 3 → TPT sets up the accounts.
+**Code check:** BNB showed "invalid" only because you can't use your own code. TPT confirmed it's active.
+
 ## 2026-12-10 🤝
 **Did:** You're now a **TPT (Take Profit Trader) partner**, code **BNB**. Gene's AI bot knows about it and only shares the code when someone asks.
 
