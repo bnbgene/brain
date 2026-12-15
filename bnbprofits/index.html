@@ -254,6 +254,7 @@
     .app-nav .btn[disabled] { opacity: .35; cursor: default; transform: none; }
     .done { padding: 32px 24px; display: grid; gap: 16px; }
     .done[hidden] { display: none; }
+    .done .book { width: 100%; height: 680px; border: 0; border-radius: 12px; background: #fff; }
     .done p { color: var(--muted); }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
@@ -466,6 +467,7 @@
             <legend><h3>Who's applying?</h3></legend>
             <div class="field"><label for="f_name">Full name</label><input id="f_name" name="name" autocomplete="name" required></div>
             <div class="field"><label for="f_phone">Phone number</label><input id="f_phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+            <div class="field"><label for="f_email">Email</label><input id="f_email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
             <div class="field"><label for="f_ig">Instagram or Discord username</label><input id="f_ig" name="handle" autocomplete="off" placeholder="@yourname"></div>
           </fieldset>
 
@@ -560,8 +562,10 @@
 
         <div class="done" id="doneFit" hidden>
           <p class="label">Received</p>
-          <h3>Got your application.</h3>
-          <p>I go through these myself. If it's a fit, I'll reach out by text or DM to set up a call.</p>
+          <h3>Got it. Now grab a time.</h3>
+          <p>Pick a time for a quick call with me. You'll get a confirmation and reminders by email. If something comes up, reschedule from the email instead of no-showing.</p>
+          <iframe id="bookFrame" class="book" title="Book a call with Gene" loading="lazy"></iframe>
+          <a class="btn btn-solid" id="bookLink" target="_blank" rel="noopener">Open full calendar</a>
           <p>While you wait, join the free Discord. It's where I post my daily bias and run live calls.</p>
           <a class="btn btn-ghost" href="https://discord.gg/AfcS4MHA6U" target="_blank" rel="noopener">Join the free Discord</a>
         </div>
@@ -641,11 +645,15 @@
       if (!el.value.trim() && !bad) bad = el.id === 'f_phone' ? 'Enter a number I can reach you on.' : 'Fill this out so I can actually help.';
     });
     Object.keys(groups).forEach(function (n) { if (!val(n) && !bad) bad = 'Pick one to keep going.'; });
+    if (!bad && s.querySelector('#f_email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) bad = 'Enter an email so your booking and reminders reach you.';
     if (!bad && s.querySelector('#f_phone') && val('phone').replace(/\D/g, '').length < 10) bad = 'Enter a number I can reach you on.';
     if (!bad && s.querySelector('#struggleOpts') && !s.querySelector('#struggleOpts input:checked')) bad = 'Pick at least one.';
     err.textContent = bad;
     return !bad;
   }
+
+  // Gene's Cal.com booking link (swap in the real one).
+  var BOOKING_URL = 'https://cal.com/CHANGE-ME/call';
 
   var ANGLES = {
     "I don't know where to start": "Doesn't know where to start. Sell the structure: one setup, one session, a plan they can repeat.",
@@ -693,6 +701,11 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); })
       .then(function () {
         form.hidden = true;
+        if (tier !== 'DISCORD FIT') {
+          var q = '?name=' + encodeURIComponent(val('name')) + '&email=' + encodeURIComponent(val('email'));
+          document.getElementById('bookFrame').src = BOOKING_URL + q + '&embed=true';
+          document.getElementById('bookLink').href = BOOKING_URL + q;
+        }
         document.getElementById(tier === 'DISCORD FIT' ? 'doneDiscord' : 'doneFit').hidden = false;
       })
       .catch(function () {

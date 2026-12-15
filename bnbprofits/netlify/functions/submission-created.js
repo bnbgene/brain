@@ -7,6 +7,7 @@
 const FIELDS = [
   ['name', 'name'],
   ['phone', 'phone'],
+  ['email', 'email'],
   ['handle', 'IG / Discord'],
   ['experience', 'trading for'],
   ['situation', 'where they are'],
