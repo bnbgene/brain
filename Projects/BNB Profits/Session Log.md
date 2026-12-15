@@ -3,6 +3,9 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-14
+**Did:** The 1:1 application on the site now asks for an email, then shows every applicant your **Cal.com booking calendar** so they can book a call right away (helps cut no-shows). Also got recommendations for your bio, Linktree, header, pinned post and content.
+
 ## 2026-12-11/12 🎁
 **Giveaway:** 3 free **$50K TPT evals** for the Discord. Winners get picked live on stream **Fri Dec 18** from everyone who reacted 🎉 (an early preview draw doesn't count; nobody was told).
 **How winners claim:** each registers at TPT and sends their TPT email + plan (Classic, Intraday or EOD) → you email TPT the 3 → TPT sets up the accounts.
