@@ -3,6 +3,9 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-15
+**Did:** Hype Man's nightly question is **paused** in #general-chat. The Farm now shows holiday themes (weather and banners) automatically by Arizona date.
+
 ## 2026-12-14
 **Did:** The 1:1 application on the site now asks for an email, then shows every applicant your **Cal.com booking calendar** so they can book a call right away (helps cut no-shows). Also got recommendations for your bio, Linktree, header, pinned post and content.
 
