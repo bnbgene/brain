@@ -2000,6 +2000,7 @@
         var wdp = Math.max(0, st.bal - a.startBalance), splitP = r.split || .9;
         rows.push(el('div', { class: 'acct-line' }, [el('span', { class: 'label', text: 'Withdrawable (no buffer)' }), el('span', { class: 'num ' + (wdp ? 'pos' : ''), text: money(Math.floor(wdp)) + (wdp ? ' · you keep ' + money(Math.floor(wdp * splitP)) : '') })]));
         rows.push(el('div', { class: 'acct-line' }, [el('span', { class: 'label', text: 'Room to drawdown' }), el('span', { class: 'num ' + (st.room < a.dd * .35 ? 'neg' : ''), text: money(Math.round(st.room)) + ' (floor ' + money(Math.round(st.floor)) + ')' })]), bar(st.room / a.dd * 100, st.room < a.dd * .35 ? 'danger' : ''));
+        if (a.goal) { var gp = st.bal - a.startBalance; rows.push(el('div', { class: 'acct-line' }, [el('span', { class: 'label', text: 'Build goal' }), el('span', { class: 'num', text: money(Math.round(gp * 100) / 100) + ' / ' + money(a.goal) })]), bar(gp / a.goal * 100, 'gold')); }
         if (a.frozen) rows.push(el('div', { class: 'acct-line' }, [el('span', { class: 'label', text: 'Frozen from ' + (a.frozenFrom || 'PRO') }), el('span', { class: 'num', text: '🔒 ' + money(a.frozen) + ' · released when PRO+ closes' })]));
         rows.push(el('div', { class: 'acct-grid' }, [
           el('span', { class: 'label', text: 'Profit split' }), el('span', { text: Math.round(splitP * 100) + '/' + Math.round(100 - splitP * 100) }),
