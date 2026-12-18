@@ -32,6 +32,7 @@ Your BNB Profits command center, built as a pixel-island game. Each AI "agent" h
 - When paid: log the payout.
 
 ## Changes
+- 2026-12-17: Build-goal bar on PRO+ accounts.
 - 2026-12-15: Seasonal holiday weather and banners on the island, by Arizona date.
 - 2026-12-01: Value area cheat sheet pinned on the Checklist tab (how to draw it, failed-break rule).
 - 2026-11-30: Blown accounts in Past accounts; log once for copy-traded accounts; EVAL tag; Eval/Funded filter; week totals; sat-out and rules-broken days; health light; weekly review; video scripts; weather.
