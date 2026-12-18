@@ -32,7 +32,9 @@ Gene (@bnbgene) trades NQ futures full time. BNBProfits is the trading brand:
 - 2026-10-16: Added 24 controversial, relatable and business video ideas. Morning routine mixes in non-trading takes.
 
 ## Next Steps
-- [ ] **Fri Dec 18:** pick the 3 giveaway winners live on stream (BNB PROFITS chat draws from 🎉 reactions), DM them, then email TPT their emails + plans
+- [x] Giveaway winners picked: Isaiah, Zo, Tay
+- [ ] Post the winners announcement in #giveaways (drafted in the BNB PROFITS chat)
+- [ ] DM each winner, collect their TPT email + plan, then email TPT all three
 - [x] ~~Affiliate application~~ → TPT partner, code BNB (2026-12-10). Was: fill in the bracketed audience/traffic numbers in the BNB PROFITS chat draft, then submit
 - [ ] Send the TPT payout certificates/screenshots for Nov 24 ($5,375.20) and Nov 25 ($1,780) to the BNB PROFITS chat
 - [ ] Monday 6:45 AM MST: check the first automatic daily bias post went out (Friday's didn't)

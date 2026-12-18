@@ -3,6 +3,10 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-17/18 🎉
+**Giveaway winners:** **Isaiah, Zo and Tay**. The #giveaways announcement is drafted but **not posted yet**, with DM and TPT follow-up steps ready.
+**Farm:** build-goal bar on PRO+ accounts.
+
 ## 2026-12-15
 **Did:** Hype Man's nightly question is **paused** in #general-chat. The Farm now shows holiday themes (weather and banners) automatically by Arizona date.
 
