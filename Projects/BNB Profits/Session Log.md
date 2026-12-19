@@ -3,6 +3,9 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-18
+**Did:** Drafted 3 casual versions of a post about closing the 1:1 mentorship. Option 1 is the closest to your voice.
+
 ## 2026-12-17/18 🎉
 **Giveaway winners:** **Isaiah, Zo and Tay**. The #giveaways announcement is drafted but **not posted yet**, with DM and TPT follow-up steps ready.
 **Farm:** build-goal bar on PRO+ accounts.
