@@ -3,6 +3,9 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-21
+**Health check:** all 6 active scheduled bots ran fine. Hype Man is still paused (since 12/15). Gene's AI now runs on **Railway**; the chat couldn't check it from the cloud, so glance at Discord to confirm it's replying.
+
 ## 2026-12-18
 **Did:** Drafted 3 casual versions of a post about closing the 1:1 mentorship. Option 1 is the closest to your voice.
 
