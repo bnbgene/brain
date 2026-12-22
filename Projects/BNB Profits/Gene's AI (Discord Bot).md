@@ -9,6 +9,9 @@
 - Says it's Gene's AI (never Gene himself). Never gives trade signals.
 - `voice.md` holds real lines from Gene's Discord messages; `knowledge.md` holds BNBProfits facts.
 
+## Hosting
+Runs on **Railway** (as of December), so it stays on without your computer.
+
 ## Cost
 About $15–30/month at ~100 answers a day (Claude API, with a monthly spend limit). Built-in rate limits per person and per hour.
 
