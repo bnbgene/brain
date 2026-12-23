@@ -3,6 +3,9 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-22
+**Waiting on you:** a "Live in 10" went out on a day you weren't going live. The BNB PROFITS chat is asking whether to (1) add your off days so it stops posting then, (2) delete that morning's Live in 10, and (3) post a no-live note in #schedule.
+
 ## 2026-12-21
 **Health check:** all 6 active scheduled bots ran fine. Hype Man is still paused (since 12/15). Gene's AI now runs on **Railway**; the chat couldn't check it from the cloud, so glance at Discord to confirm it's replying.
 
