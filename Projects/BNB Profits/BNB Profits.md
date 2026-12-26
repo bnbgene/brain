@@ -32,7 +32,8 @@ Gene (@bnbgene) trades NQ futures full time. BNBProfits is the trading brand:
 - 2026-10-16: Added 24 controversial, relatable and business video ideas. Morning routine mixes in non-trading takes.
 
 ## Next Steps
-- [ ] Answer the BNB PROFITS chat: OK to add off days, delete the 12/22 "Live in 10", and post a no-live note in #schedule?
+- [x] ~~Off-days question~~: dropped, bot back to normal Mon 12/28
+- [ ] Back live **Mon 12/28, 7:30 AM MST**
 - [x] Giveaway winners picked: Isaiah, Zo, Tay
 - [ ] Post the winners announcement in #giveaways (drafted in the BNB PROFITS chat)
 - [ ] DM each winner, collect their TPT email + plan, then email TPT all three

@@ -3,6 +3,10 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-25 🎄
+**Did:** The off-days bot change was dropped since Dec 23–24 had passed; the bot goes back to normal on its own. Drafted a Christmas message for #announcements (not posted yet; the chat asked whether to @everyone).
+**Next live:** Mon 12/28, 7:30 AM MST.
+
 ## 2026-12-22
 **Waiting on you:** a "Live in 10" went out on a day you weren't going live. The BNB PROFITS chat is asking whether to (1) add your off days so it stops posting then, (2) delete that morning's Live in 10, and (3) post a no-live note in #schedule.
 
