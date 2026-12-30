@@ -3,6 +3,9 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-29
+**Did:** Drafted a recap post for #general with 3 recap cards attached, for you to send from your own account.
+
 ## 2026-12-25 🎄
 **Did:** The off-days bot change was dropped since Dec 23–24 had passed; the bot goes back to normal on its own. Drafted a Christmas message for #announcements (not posted yet; the chat asked whether to @everyone).
 **Next live:** Mon 12/28, 7:30 AM MST.
