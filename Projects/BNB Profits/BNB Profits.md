@@ -22,6 +22,7 @@ Gene (@bnbgene) trades NQ futures full time. BNBProfits is the trading brand:
 | Site Preview | Older preview of the site | [open](https://claude.ai/artifact/N9iHmaar3Xfn3uNrymq7KX) |
 
 ## Key Decisions
+- 2026-12-30: Voiceover trade videos start Jan 4 (30–40s; show risk, not strategy).
 - 2026-12-10: Became a TPT partner, code **BNB**. The bot shares it only when asked.
 - 2026-11-16: Passed the TPT Test account; PRO is now the only active account.
 - 2026-11-12: Built the Agent Farm as the daily command center; agents auto-post to Discord. Live times in MST. Removed Tradeify code/affiliate copy.
@@ -32,6 +33,7 @@ Gene (@bnbgene) trades NQ futures full time. BNBProfits is the trading brand:
 - 2026-10-16: Added 24 controversial, relatable and business video ideas. Morning routine mixes in non-trading takes.
 
 ## Next Steps
+- [ ] **Jan 4:** start the voiceover trade videos
 - [ ] Send the #general recap post + 3 recap cards from your account (drafted in the BNB PROFITS chat)
 - [x] ~~Off-days question~~: dropped, bot back to normal Mon 12/28
 - [ ] Back live **Mon 12/28, 7:30 AM MST**

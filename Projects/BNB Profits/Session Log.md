@@ -3,6 +3,9 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-30
+**Decided:** New content plan, **voiceover trade videos**, starting **Jan 4**. 30–40 seconds each. Rule: talk about risk, not your strategy. Saved in your pinned "Gene's notes" doc.
+
 ## 2026-12-29
 **Did:** Drafted a recap post for #general with 3 recap cards attached, for you to send from your own account.
 
