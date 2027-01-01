@@ -17,6 +17,7 @@ Live free on GitHub Pages: `https://bnbgene.github.io/brain/<name>/`
 | On Scene (animated demo) | https://bnbgene.github.io/brain/on-scene-cleaning-services-demo/ |
 | ro.tinyfits (kids clothing reseller): shop grid, size picker, pre-order form | https://bnbgene.github.io/brain/ro-tinyfits/ |
 
+| Valle Verde Lawn Care (Phoenix, added 2026-12-31) | https://bnbgene.github.io/brain/valle-verde-lawn-care/ |
 | Bosschild (streamer, test concept, added 2026-11-30) | https://bnbgene.github.io/brain/bosschild/ |
 | Family Tree Trimming (added 2026-11-15, the new default look) | https://bnbgene.github.io/brain/family-tree-trimming/ |
 | Family Tree showcase tests: [motion graphics](https://bnbgene.github.io/brain/family-tree-motion-graphics/) · [scroll story](https://bnbgene.github.io/brain/family-tree-scroll-story/) · [video scroll](https://bnbgene.github.io/brain/family-tree-video-scroll/) · [3D](https://bnbgene.github.io/brain/family-tree-3d/) · [particles](https://bnbgene.github.io/brain/family-tree-particles/) · [scroll-built](https://bnbgene.github.io/brain/family-tree-scroll-built/) | |

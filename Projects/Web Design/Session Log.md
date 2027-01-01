@@ -3,6 +3,9 @@
 Newest entries at the top. Back to [[Web Design]].
 
 ---
+## 2026-12-31
+**Did:** Sample site for **Valle Verde Lawn Care** (Phoenix). Live: https://bnbgene.github.io/brain/valle-verde-lawn-care/ (saved on their lead in the Lead Desk).
+
 ## 2026-11-30
 **Did:** Test concept site for streamer **Bosschild** (Twitch embed, YouTube video grid with filters, Song Wars, hero clip). Live: https://bnbgene.github.io/brain/bosschild/ (not added to the Lead Desk).
 

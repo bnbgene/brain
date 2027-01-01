@@ -32,6 +32,7 @@ Your BNB Profits command center, built as a pixel-island game. Each AI "agent" h
 - When paid: log the payout.
 
 ## Changes
+- 2026-12-31: "Cancel all" rule added to the cheat sheet (clear leftover orders after a trade).
 - 2026-12-17: Build-goal bar on PRO+ accounts.
 - 2026-12-15: Seasonal holiday weather and banners on the island, by Arizona date.
 - 2026-12-01: Value area cheat sheet pinned on the Checklist tab (how to draw it, failed-break rule).
