@@ -3,6 +3,9 @@
 Newest entries at the top. Back to [[BNB Profits]].
 
 ---
+## 2026-12-31
+**What happened:** a forgotten backup order filled and hit an account's max loss. Added a **"cancel all" rule** to the Farm's cheat sheet so it doesn't happen again, and drafted a plain-English text explaining it.
+
 ## 2026-12-30
 **Decided:** New content plan, **voiceover trade videos**, starting **Jan 4**. 30–40 seconds each. Rule: talk about risk, not your strategy. Saved in your pinned "Gene's notes" doc.
 
